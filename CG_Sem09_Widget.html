@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contabilidad General · Semana 09</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* ---------- 1. Variables y base ---------- */
+:root{
+  --azul:#003366; --celeste:#87CEEB; --azul-claro:#E8F4FD; --texto:#1d1d1d;
+  --ok:#14532d; --ok-fondo:#e6f4ea; --mal:#7f1d1d; --mal-fondo:#fdecec; --borde:#c9d6e2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{font-family:"Source Sans 3","Segoe UI",Roboto,Arial,sans-serif;font-size:17px;line-height:1.6;color:var(--texto);background:#fff}
+h1,h2,h3,h4{font-family:Lora,Georgia,"Times New Roman",serif;color:var(--azul);line-height:1.25}
+h2{font-size:1.6rem;margin:.2rem 0 .6rem}
+h3{font-size:1.2rem;margin:1.6rem 0 .5rem}
+h4{font-size:1.05rem;margin:1.1rem 0 .4rem}
+p{margin:.6rem 0;max-width:72ch}
+ul,ol{max-width:72ch;padding-left:1.4rem}
+li{margin:.3rem 0}
+a{color:var(--azul)}
+:focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:8px;top:8px;background:#fff;padding:6px 10px;z-index:10}
+.meta{font-size:.92rem;color:#3b4a5a;margin:0 0 1rem}
+.tiempos{font-size:.95rem}
+
+/* ---------- 2. Encabezado y menú ---------- */
+header.cabecera{background:var(--azul);color:#fff;padding:14px 16px}
+header.cabecera h1{color:#fff;font-size:1.25rem;margin:0}
+header.cabecera p{margin:2px 0 0;font-size:.92rem;color:#e3eef8}
+nav.menu{background:var(--celeste);color:#000;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch;border-bottom:1px solid #6fbcd9}
+nav.menu ul{display:flex;list-style:none;margin:0;padding:0;max-width:none}
+nav.menu li{margin:0}
+nav.menu button{font:inherit;font-size:.95rem;background:transparent;color:#000;border:0;padding:12px 14px;cursor:pointer;min-height:44px}
+nav.menu button:hover{background:rgba(255,255,255,.35)}
+nav.menu button[aria-selected="true"]{background:#fff;color:var(--azul);font-weight:700}
+
+main{padding:16px 16px 48px;max-width:860px;margin:0 auto}
+
+/* ---------- 3. Secciones y bloques ---------- */
+.pestana[hidden]{display:none}
+.concepto{border-left:5px solid var(--azul);padding:.6rem .9rem;margin:1rem 0;background:#f7fafd}
+.concepto h4{margin-top:.1rem}
+.ejemplo{background:var(--azul-claro);padding:.7rem .9rem;margin:1rem 0;border-radius:4px}
+.ejemplo h4{margin-top:.1rem}
+.nota-lateral{border:1px solid var(--borde);border-left:5px solid #2a7fb8;background:#fbfdff;padding:.7rem .9rem;margin:0 0 1.2rem;border-radius:4px}
+.nota-lateral h3{margin-top:.1rem}
+.nota-lateral p:first-of-type{margin-top:.2rem}
+.pausa{font-style:normal}
+.prompt{background:#f4f4f4;padding:.6rem .8rem;border-radius:4px}
+.ejercicio{border-top:1px solid var(--borde);margin-top:1.4rem;padding-top:.4rem}
+.ejercicio .tiempo{font-size:.92rem;color:#3b4a5a;margin:0}
+.ayuda{font-style:italic}
+.tabla-wrap{overflow-x:auto;max-width:100%}
+.asiento{border:1px solid var(--borde);border-radius:4px;padding:.4rem .9rem .6rem;margin:1rem 0;background:#fff}
+.asiento h4{margin-top:.3rem}
+table{border-collapse:collapse;margin:.8rem 0;min-width:60%}
+caption{caption-side:top;text-align:left;font-weight:700;padding:4px 0;color:var(--azul);font-family:Lora,Georgia,serif}
+th,td{border:1px solid var(--borde);padding:6px 8px;vertical-align:top;text-align:left;min-width:110px}
+th{background:var(--azul-claro)}
+.referencias li{margin-bottom:.7rem;padding-left:1.4rem;text-indent:-1.4rem;list-style:none;max-width:72ch}
+.nota{font-size:.95rem;border-top:1px solid var(--borde);padding-top:.6rem}
+.calc{font-family:Consolas,"Courier New",monospace;font-size:.95rem;background:#f7f9fb;border:1px solid var(--borde);padding:.5rem .7rem;overflow-x:auto;white-space:pre;max-width:100%}
+.tcuenta{display:flex;flex-wrap:wrap;gap:12px;margin:.8rem 0}
+.tcuenta table{min-width:0;width:100%}
+
+/* ---------- 4. Solución desplegable ---------- */
+details.solucion{margin:.7rem 0;border:1px solid var(--azul);border-radius:4px;background:#fff}
+details.solucion>summary{cursor:pointer;padding:.55rem .8rem;font-weight:700;color:var(--azul);background:#eef5fb;min-height:44px;display:flex;align-items:center}
+details.solucion>*:not(summary){padding:0 .8rem}
+details.solucion[open]>summary{border-bottom:1px solid var(--borde)}
+details.solucion>*:last-child{padding-bottom:.8rem}
+
+/* ---------- 5. Evaluación ---------- */
+.quiz{margin-top:.5rem}
+.quiz .cabecera-eval{background:var(--azul-claro);padding:.7rem .9rem;border-radius:4px;margin-bottom:1rem}
+.quiz .progreso{font-weight:600;margin:.2rem 0}
+.quiz fieldset{border:1px solid var(--borde);border-radius:4px;padding:.7rem .9rem;margin:0 0 1rem}
+.quiz legend{font-weight:700;color:var(--azul);padding:0 .3rem;font-family:Lora,Georgia,serif}
+.quiz .insignia{display:inline-block;font-size:.8rem;font-weight:700;padding:1px 8px;border-radius:10px;background:var(--azul);color:#fff;margin-right:6px;vertical-align:middle}
+.quiz .opts{display:grid;gap:6px;margin:.5rem 0}
+.quiz .opts label{display:flex;gap:10px;align-items:flex-start;padding:10px 10px;border:1px solid var(--borde);border-radius:4px;cursor:pointer;min-height:44px}
+.quiz .opts label:hover{background:#f5faff}
+.quiz .opts input{margin-top:5px;min-width:18px;min-height:18px}
+.quiz .letra{font-weight:700;color:var(--azul)}
+.quiz .fb{margin-top:.5rem;padding:.6rem .8rem;border-radius:4px;display:none}
+.quiz .fb.ok{display:block;background:var(--ok-fondo);color:var(--ok);border-left:5px solid var(--ok)}
+.quiz .fb.mal{display:block;background:var(--mal-fondo);color:var(--mal);border-left:5px solid var(--mal)}
+.quiz .gen{font-size:.93rem;margin-top:.4rem;color:#34434f;display:none}
+.quiz .gen.visible{display:block}
+.quiz .resultado{border:2px solid var(--azul);border-radius:4px;padding:.8rem 1rem;margin:1rem 0;background:#fff}
+.quiz .acciones{display:flex;flex-wrap:wrap;gap:10px;margin:1rem 0}
+.quiz button.btn{font:inherit;font-weight:600;padding:10px 14px;min-height:44px;border-radius:4px;border:2px solid var(--azul);background:#fff;color:var(--azul);cursor:pointer}
+.quiz button.btn.principal{background:var(--azul);color:#fff}
+.quiz button.btn[hidden]{display:none}
+.quiz .nota-practica{font-size:.93rem;color:#34434f}
+
+/* ---------- 6. Pie ---------- */
+footer{background:#f2f5f8;color:#2a3440;padding:14px 16px;font-size:.9rem;border-top:1px solid var(--borde)}
+footer p{margin:.2rem 0}
+
+/* ---------- 7. Pantallas estrechas ---------- */
+@media (max-width:420px){
+  body{font-size:16px}
+  main{padding:12px 12px 40px}
+  h2{font-size:1.4rem}
+  table{font-size:.92rem}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#principal">Ir al contenido</a>
+<header class="cabecera">
+  <h1>Contabilidad General</h1>
+  <p>Licenciatura en Negocios Internacionales · Ciclo II de 2026 · Semana 09: Inventarios: medición, registro y costo (NIC 2)</p>
+</header>
+
+<nav class="menu" aria-label="Secciones de la semana">
+  <ul role="tablist">
+    <li><button type="button" role="tab" id="tab-intro" data-target="intro" aria-controls="intro" aria-selected="false" tabindex="-1">Repaso</button></li>
+    <li><button type="button" role="tab" id="tab-ses01" data-target="ses01" aria-controls="ses01" aria-selected="false" tabindex="-1">Sesión 01</button></li>
+    <li><button type="button" role="tab" id="tab-eval1" data-target="eval1" aria-controls="eval1" aria-selected="false" tabindex="-1">Evaluación 01</button></li>
+    <li><button type="button" role="tab" id="tab-ses02" data-target="ses02" aria-controls="ses02" aria-selected="false" tabindex="-1">Sesión 02</button></li>
+    <li><button type="button" role="tab" id="tab-eval2" data-target="eval2" aria-controls="eval2" aria-selected="false" tabindex="-1">Evaluación 02</button></li>
+    <li><button type="button" role="tab" id="tab-ses03" data-target="ses03" aria-controls="ses03" aria-selected="false" tabindex="-1">Sesión 03</button></li>
+    <li><button type="button" role="tab" id="tab-eval3" data-target="eval3" aria-controls="eval3" aria-selected="false" tabindex="-1">Evaluación 03</button></li>
+    <li><button type="button" role="tab" id="tab-glosario" data-target="glosario" aria-controls="glosario" aria-selected="false" tabindex="-1">Glosario</button></li>
+    <li><button type="button" role="tab" id="tab-reflexion" data-target="reflexion" aria-controls="reflexion" aria-selected="false" tabindex="-1">Reflexión</button></li>
+    <li><button type="button" role="tab" id="tab-ia" data-target="ia" aria-controls="ia" aria-selected="false" tabindex="-1">Actividad con IA</button></li>
+    <li><button type="button" role="tab" id="tab-biblio" data-target="biblio" aria-controls="biblio" aria-selected="false" tabindex="-1">Bibliografía</button></li>
+  </ul>
+</nav>
+
+<main id="principal">
+<section class="pestana" id="intro" data-panel="intro">
+<h2>Repaso · Medir, registrar y costear el inventario</h2>
+<p class="meta">Semana 9 · Unidad 3 · NIC 2 Inventarios, segunda parte · Tiempo orientativo de lectura: 5 minutos</p>
+
+<div class="nota-lateral">
+<h3>Antes de empezar</h3>
+<p>Imagina una tienda pequeña que vende camisetas. Cada mes compra camisetas, las guarda en una bodega y vende algunas. Al cerrar el mes, la dueña se pregunta tres cosas: cuánto vale lo que todavía tiene en la bodega, cuánto le costaron las camisetas que vendió y cuánto dinero le queda realmente. Esta semana aprenderás a responder esas tres preguntas. Son las mismas que cualquier contador se hace en cada cierre.</p>
+<p>Al terminar podrás medir la mercadería de la bodega al menor entre lo que costó y lo que la empresa espera recibir por venderla, línea por línea; explicar la diferencia entre revisar la bodega solo al cierre (sistema periódico) y registrar cada movimiento al momento (sistema permanente); y calcular el costo de las camisetas vendidas con el método de las primeras entradas, primeras salidas (FIFO, que en español se llama PEPS), anotando cada movimiento en un kárdex. Estos temas corresponden a las sesiones globales 21, 22 y 23 del plan analítico.</p>
+</div>
+
+<h3>Lo que necesitas tener a mano</h3>
+<p>Antes de la primera sesión conviene recordar tres ideas, porque aparecerán todo el tiempo. La primera es que la mercadería que compras para vender se registra como un bien de la empresa, llamado inventario. Por ejemplo, si la tienda paga $1.000,00 en camisetas, el dinero de la caja baja en $1.000,00 y las camisetas en la bodega suben en $1.000,00. Todavía no hay gasto: el gasto aparece después, cuando la camiseta sale a un cliente. La segunda es que el impuesto al valor agregado (IVA) que la tienda cobra en una venta no es ganancia suya, porque debe entregarlo al Estado; por eso tampoco entra en el costo de la mercadería. La tercera es que todo porcentaje tiene una base. Un 10 % de $200,00 es $20,00, porque 10 de cada 100 partes de $200,00 son $20,00.</p>
+<p>Para que tu atención se quede en el inventario, en esta semana todas las cifras se toman sin IVA. Supongamos que los precios, los costos y los importes de los casos son netos de ese impuesto.</p>
+
+<h3>Las preguntas que guían la unidad</h3>
+<p>La primera pregunta es la de la sesión 01: ¿qué cifra debe mostrar el balance para mercadería que costó una cantidad y que, al venderse, podría dar otra cantidad? La respuesta depende de comparar cada producto con su propio costo, porque si sumas todo antes de comparar, una pérdida en un producto puede quedar escondida detrás de una ganancia en otro. La segunda pregunta es la de la sesión 02: ¿cómo sabe la empresa cuántas camisetas tiene y cuánto le costaron las que vendió? La respuesta depende de si lleva el registro al día o solo al cierre. La tercera pregunta es la de la sesión 03: si compraste la misma camiseta a dos precios distintos, ¿qué costo corresponde a las camisetas que salieron? El método FIFO responde con una regla que puedes seguir paso a paso en un kárdex.</p>
+
+<h3>Cómo estudiar esta semana</h3>
+<p>Trabaja con papel y lápiz. Cuando una pausa te pida que decidas algo, escribe tu respuesta antes de leer la explicación que sigue. Cuando aparezca una respuesta guía, compárala con la tuya y anota la diferencia. En los kárdex, dibuja la tabla completa con sus columnas de entradas, salidas y saldo, y llena cada fila antes de pasar a la siguiente. Si una cifra final no coincide con lo que esperabas, revisa primero el orden de las entradas: en FIFO, el orden de las capas cambia el resultado.</p>
+<p>Las soluciones de los ejercicios están desplegadas bajo el botón «Ver solución razonada». Intenta cada ejercicio antes de abrir la solución: la diferencia entre tu intento y la solución es la parte más útil del aprendizaje. Si un término te resulta confuso, búscalo en la pestaña «Glosario», que reúne cada término con otros nombres con los que aparece en libros y programas contables.</p>
+</section>
+
+
+<section class="pestana" id="ses01" data-panel="ses01">
+<h2>Sesión 01 · Medir el inventario: costo, valor neto realizable y la cifra menor</h2>
+<p class="meta">Semana 9 · Unidad 3 · NIC 2 Inventarios, segunda parte: medición al menor entre costo y valor neto realizable (sesión global 21) · Tiempo orientativo: 120 minutos</p>
+
+<div class="nota-lateral">
+<h3>Antes de empezar</h3>
+<p>La comercializadora Costa Verde Cía. Ltda. cierra el mes de agosto con tres grupos de mercadería guardada en su bodega: camisetas básicas, camisetas deportivas y gorras. Supongamos que cada grupo tiene su propio costo y que la gerencia estima, para cada uno, un precio de venta y el dinero que costará venderlo. Al cierre, el contador debe decidir qué cifra presentar en el balance para ese inventario. Si suma todo el costo y todo el valor estimado y compara los dos totales, obtiene una respuesta. Si compara grupo por grupo, obtiene otra. Esta sesión te muestra cuál es la correcta y por qué.</p>
+<p>Al terminar podrás distinguir el costo, el valor neto realizable y el valor razonable; aplicar la regla de presentar la cifra menor entre costo y valor neto realizable; comparar línea por línea y explicar por qué una pérdida de una línea no debe compensarse con la ganancia de otra; y declarar qué información falta para medir un inventario.</p>
+<p><strong>Distribución orientativa:</strong> apertura 5 minutos; explicación con pausas 40; cinco ejercicios 50; evaluación y revisión 20; cierre 5.</p>
+</div>
+
+<h3>1. Primero, una camiseta: lo que pagaste y lo que esperas recibir</h3>
+<p>Empecemos con una sola camiseta. Supongamos que la compraste en $10,00. Piensas venderla en $12,00, pero sabes que tendrás que gastar $1,00 en empacarla y entregarla al cliente. Ahora tienes dos cifras que describen la misma camiseta: los $10,00 que pagaste y los $11,00 que esperas recibir después de descontar ese gasto ($12,00 − $1,00 = $11,00). Ambas son útiles, pero describen cosas distintas.</p>
+<p>La primera cifra es lo que la empresa pagó por el bien, más lo necesario para dejarlo listo para vender. Se llama <strong>costo del inventario</strong> (en el glosario lo encontrarás también como costo de adquisición). Es un hecho pasado: se fijó cuando se compró y no cambia porque la empresa cambie de opinión. La segunda cifra es lo que la empresa espera obtener al vender en su propia operación, descontando lo que le costará terminar y vender el bien. Se llama <strong>valor neto realizable</strong>. Es una estimación: depende del precio que la empresa cree que puede cobrar y de los gastos que calcula. Por eso dos empresas distintas pueden tener valores netos realizables distintos para la misma camiseta.</p>
+
+<div class="concepto">
+<h4>Pausa para razonar: ¿cuál de las dos cifras depende de lo que la empresa piensa hacer?</h4>
+<p>Escribe, en una línea, cuál de las dos cifras de la camiseta depende de la expectativa de la empresa y cuál no cambia después de la compra. Después explica por qué dos tiendas podrían tener valores netos realizables distintos para la misma camiseta.</p>
+<p class="ayuda">Piensa en quién fija el precio de venta estimado y en quién decide cuánto le costará vender. Si cambian esas personas, ¿cambia la estimación?</p>
+<details class="solucion"><summary>Respuesta guía</summary>
+<p>El costo de $10,00 es un hecho pasado, fijado en la compra; no cambia. El valor neto realizable de $11,00 depende de la estimación de la empresa sobre su precio de venta y sus costos. Dos tiendas pueden vender a precios distintos, tener gastos de entrega distintos o esperar vender en plazos distintos, y por eso sus estimaciones pueden diferir aunque la camiseta sea la misma. Criterio de revisión: tu respuesta debe decir que el costo es histórico y que el valor neto realizable depende de la operación de la empresa.</p>
+</details>
+</div>
+
+<h3>2. El valor razonable: el precio que pone el mercado</h3>
+<p>Ahora imagina que en una feria aparece un comprador independiente que ofrece $11,50 por una camiseta igual. Ese precio no lo fijó tu tienda, lo fijó el mercado. A esa medida se le llama <strong>valor razonable</strong>: es el precio que se recibiría por vender el bien en una transacción ordenada entre compradores y vendedores del mercado, en la fecha en que se mide. Si la tienda quisiera medir su camiseta con ese precio, estaría usando una cifra de mercado, no su propia estimación.</p>
+<p>La Norma Internacional de Contabilidad 2 (NIC 2) no mide el inventario con el valor razonable. Usa el valor neto realizable, que es propio de la empresa. La Norma Internacional de Información Financiera 13 (NIIF 13) explica el valor razonable y aclara que es distinto del valor neto realizable. En el glosario de la semana verás las dos medidas con sus formas equivalentes, porque en otros textos aparecen con nombres diferentes.</p>
+
+<div class="concepto">
+<h4>Pausa para razonar: ¿de quién es el precio?</h4>
+<p>Compara dos cifras: el precio que pondría un comprador de la feria y el precio que la propia tienda espera cobrar menos sus gastos de venta. Escribe cuál de las dos corresponde a la medida que usa la NIC 2 para el inventario y explica por qué.</p>
+<p class="ayuda">Pregúntate quién fija cada precio: un comprador independiente del mercado o la propia empresa en su operación.</p>
+<details class="solucion"><summary>Respuesta guía</summary>
+<p>La NIC 2 usa el valor neto realizable, es decir, el precio estimado por la propia tienda menos sus gastos de venta. El precio de la feria es un valor razonable y, en este caso, no es la medida del inventario de la tienda. Criterio de revisión: tu respuesta debe identificar quién fija el precio y no solo comparar números.</p>
+</details>
+</div>
+
+<h3>3. La regla: se presenta la cifra menor</h3>
+<p>Ahora aplica el razonamiento a dos camisetas. La primera se compró en $10,00 y su valor neto realizable es $12,00. ¿Mostrarías $12,00 en el balance? La mayoría de las personas dice que sí, porque la camiseta vale más. Pero esos $2,00 de ganancia todavía no existen: la camiseta sigue en la bodega y la venta no ha ocurrido. Por eso el balance muestra $10,00, el costo.</p>
+<p>La segunda camiseta se compró en $10,00, pero su valor neto realizable es $8,00, porque ya está algo dañada y hay que venderla con descuento. Ahora el balance no puede mostrar $10,00, porque la empresa no espera recuperar esa cantidad. Muestra $8,00, y la diferencia de $2,00 es una <strong>pérdida de valor</strong> que la empresa debe reconocer.</p>
+<p>La regla que resume estos dos casos es la <strong>regla de la cifra menor</strong>: el inventario se presenta por el menor entre su costo y su valor neto realizable (NIC 2, párrafo 9). Tiene una lógica de prudencia. No se muestra un activo por más de lo que la empresa espera recuperar, pero tampoco se sube el inventario por encima de su costo solo porque espera ganar más al venderlo. La ganancia se reconoce cuando la venta ocurre.</p>
+<p>¿La comparación se hace para todo el inventario junto o para cada producto? La NIC 2 responde que, por lo general, se hace elemento por elemento, es decir, producto por producto o grupo similar de productos. Esa es la idea que aplicarás en el caso de Costa Verde.</p>
+
+<div class="concepto">
+<h4>Pausa para razonar: ¿sumar todo o mirar cada producto?</h4>
+<p>Una empresa tiene dos productos. El primero costó $1.000,00 y su valor neto realizable es $1.300,00. El segundo costó $800,00 y su valor neto realizable es $600,00. Antes de seguir, decide qué cifra presentarías para el inventario y explica si la ganancia del primero puede compensar la pérdida del segundo.</p>
+<p class="ayuda">Compara primero cada producto con su propio costo y después suma los importes que vas a presentar. Luego compara con lo que obtienes si sumas todo primero.</p>
+<details class="solucion"><summary>Respuesta guía</summary>
+<p>Primer producto: se presenta la cifra menor, $1.000,00 (su costo), porque su valor neto realizable es mayor. Segundo producto: se presenta $600,00, la cifra menor entre $800,00 y $600,00. El balance muestra $1.600,00. La ganancia del primero no compensa la pérdida del segundo, porque el costo del primero no se sube a $1.300,00. Criterio de revisión: tu respuesta debe presentar $1.600,00 y explicar que la comparación es por producto.</p>
+</details>
+</div>
+
+<h3>4. El caso de Costa Verde al cierre de agosto</h3>
+<p>Volvamos a la comercializadora. Supongamos que, al cierre de agosto, Costa Verde mantiene en bodega las tres líneas de la tabla 1. Para cada una conocemos la cantidad, el costo por unidad, el precio de venta estimado por unidad y el costo estimado para venderla por unidad. Las cifras son supuestos del caso y no describen un mercado real. Todos los importes son sin IVA, según la convención de esta semana.</p>
+
+<div class="tabla-wrap"><table>
+<caption>Tabla 1. Medición del inventario de Costa Verde al cierre de agosto, línea por línea (dólares; supuestos didácticos)</caption>
+<thead><tr><th>Concepto</th><th>Camisetas básicas</th><th>Camisetas deportivas</th><th>Gorras</th></tr></thead>
+<tbody>
+<tr><td>Cantidad (unidades)</td><td>200</td><td>120</td><td>80</td></tr>
+<tr><td>Costo por unidad</td><td>$10,00</td><td>$14,00</td><td>$6,00</td></tr>
+<tr><td>Costo total de la línea</td><td>$2.000,00</td><td>$1.680,00</td><td>$480,00</td></tr>
+<tr><td>Precio de venta estimado por unidad</td><td>$12,50</td><td>$13,00</td><td>$9,00</td></tr>
+<tr><td>Costo estimado para vender, por unidad</td><td>$0,80</td><td>$0,50</td><td>$1,00</td></tr>
+<tr><td>Valor neto realizable por unidad</td><td>$11,70</td><td>$12,50</td><td>$8,00</td></tr>
+<tr><td>Valor neto realizable de la línea</td><td>$2.340,00</td><td>$1.500,00</td><td>$640,00</td></tr>
+<tr><td>Valor que presenta el balance (la cifra menor)</td><td>$2.000,00</td><td>$1.500,00</td><td>$480,00</td></tr>
+</tbody></table></div>
+
+<p>La tabla organiza la medición en tres pasos. Primero se calcula el costo total de cada línea. Después se obtiene su valor neto realizable: el precio por unidad menos el costo estimado para vender, multiplicado por la cantidad. Por último se toma la cifra menor de las dos, que es la que pasa al balance. Observa que solo las camisetas deportivas tienen un valor neto realizable menor que su costo. Las básicas y las gorras conservan su costo, aunque el margen de las gorras es pequeño.</p>
+
+<div class="concepto">
+<h4>Cálculo 1. Valor neto realizable de cada línea</h4>
+<p><strong>Situación.</strong> Costa Verde necesita saber qué cifra presentar para cada línea al cierre de agosto.</p>
+<p><strong>Supuestos y finalidad.</strong> Supongamos que los precios y los costos de venta de la tabla 1 son las mejores estimaciones de la gerencia a la fecha del cierre. El cálculo sirve para comparar, línea por línea, el costo con el valor neto realizable.</p>
+<p><strong>Qué buscamos.</strong> El valor neto realizable de cada línea, en dólares.</p>
+<p><strong>Datos y origen.</strong> Cantidades, costos por unidad, precios de venta estimados y costos estimados para vender, según la tabla 1.</p>
+<p><strong>Por qué esta operación.</strong> El valor neto realizable se obtiene restando el costo estimado para vender del precio por unidad, y luego multiplicando por la cantidad. El resultado es lo que la empresa espera recibir, neto de sus gastos de venta.</p>
+<p><strong>Procedimiento.</strong></p>
+<div class="calc">Camisetas básicas: ($12,50 − $0,80) × 200 = $11,70 × 200 = $2.340,00
+Camisetas deportivas: ($13,00 − $0,50) × 120 = $12,50 × 120 = $1.500,00
+Gorras: ($9,00 − $1,00) × 80 = $8,00 × 80 = $640,00</div>
+<p><strong>Resultado.</strong> $2.340,00 para las básicas, $1.500,00 para las deportivas y $640,00 para las gorras.</p>
+<p><strong>Comprobación.</strong> Multiplica el valor por unidad por la cantidad y debes obtener el valor de la línea: $11,70 × 200 = $2.340,00. Es una comprobación de la multiplicación; la regla se verifica en el cálculo 2.</p>
+<p><strong>Interpretación financiera.</strong> Para las básicas y las gorras, la empresa espera recibir más de lo que costó la mercadería. Para las deportivas, espera recibir menos. Esa diferencia decide la medición de cada línea en el paso siguiente.</p>
+</div>
+
+<div class="concepto">
+<h4>Cálculo 2. Valor del inventario en el balance y pérdida de valor</h4>
+<p><strong>Situación.</strong> Con el valor neto realizable de cada línea, Costa Verde debe decidir el valor total del inventario que presentará en el balance.</p>
+<p><strong>Supuestos y finalidad.</strong> Se aplica la regla de la cifra menor, línea por línea, como indica la NIC 2. El cálculo muestra cuánto del costo total no puede mantenerse en el balance.</p>
+<p><strong>Qué buscamos.</strong> El valor total del inventario en el balance y la pérdida de valor frente al costo, en dólares.</p>
+<p><strong>Datos y origen.</strong> Costos totales de cada línea (tabla 1) y valores netos realizables calculados en el cálculo 1.</p>
+<p><strong>Por qué esta operación.</strong> La regla exige la cifra menor de cada línea. Después se suman los valores presentados para obtener el balance. La pérdida de valor es la diferencia entre el costo total y ese balance.</p>
+<p><strong>Procedimiento.</strong></p>
+<div class="calc">Básicas: la cifra menor entre $2.000,00 y $2.340,00 es $2.000,00
+Deportivas: la cifra menor entre $1.680,00 y $1.500,00 es $1.500,00
+Gorras: la cifra menor entre $480,00 y $640,00 es $480,00
+Balance = $2.000,00 + $1.500,00 + $480,00 = $3.980,00
+Costo total = $2.000,00 + $1.680,00 + $480,00 = $4.160,00
+Pérdida de valor = $4.160,00 − $3.980,00 = $180,00</div>
+<p><strong>Resultado.</strong> El inventario se presenta por $3.980,00. La pérdida de valor es de $180,00, toda en la línea de camisetas deportivas.</p>
+<p><strong>Comprobación.</strong> La pérdida de $180,00 coincide con la diferencia entre el costo de las deportivas ($1.680,00) y su valor neto realizable ($1.500,00). Es una comprobación por otra vía: calcular la pérdida de cada línea y sumarla.</p>
+<p><strong>Interpretación financiera.</strong> Costa Verde no puede mostrar en el balance $4.160,00 por esta mercadería, porque espera recibir menos por las deportivas. La pérdida de $180,00 reduce el valor con que el inventario aparece en el balance. El registro contable de esa pérdida se estudia en la semana 10, junto con los ajustes.</p>
+</div>
+
+<h3>5. Por qué no se compara el total</h3>
+<p>Imagina que Costa Verde comparara el costo total, $4.160,00, con el valor neto realizable total, $4.480,00, y presentara la cifra menor de las dos. El balance mostraría $4.160,00 y no vería ninguna pérdida. Pero las camisetas deportivas valen $1.500,00 y no $1.680,00. La ganancia esperada de las básicas no cubre esa pérdida, porque el costo de las básicas no se sube a su valor de venta. La comparación por total oculta un deterioro real.</p>
+<p>Por eso la regla se aplica elemento por elemento. Agrupar sin criterio por categorías amplias, como «todos los productos terminados», puede ocultar pérdidas de algunos productos frente a ganancias de otros. La NIC 2 admite agrupar elementos similares o relacionados cuando el criterio lo justifica, pero no admite compensar sin fundamento.</p>
+
+<h3>6. Cinco ejercicios sobre la medición</h3>
+
+<div class="ejercicio">
+<h4>Ejercicio 1. Tres medidas, tres preguntas</h4>
+<p class="tiempo">Tiempo orientativo: 8 minutos · Trabajo individual</p>
+<p>En esta actividad identificarás qué medida corresponde a cada afirmación y justificarás tu elección. Lee las tres afirmaciones y decide, para cada una, si describe el costo, el valor neto realizable o el valor razonable. A) «Es lo que la empresa pagó por el lote y lo necesario para dejarlo listo para vender». B) «Es el precio que la empresa espera obtener al vender en su propia operación, menos lo que estima que cuesta terminar y vender». C) «Es el precio que se recibiría por vender el bien en una transacción ordenada entre participantes del mercado».</p>
+<p class="ayuda">Pregúntate si la cifra es histórica, si depende de la expectativa propia de la empresa o si se apoya en los participantes del mercado.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>A) Costo.</strong> Es una cifra histórica, fijada en la compra, con lo necesario para dejar el bien listo para vender.</p>
+<p><strong>B) Valor neto realizable.</strong> Depende de la estimación de la propia empresa sobre su precio de venta y sus gastos de venta. Es específico de la entidad.</p>
+<p><strong>C) Valor razonable.</strong> Se apoya en los participantes del mercado, no en la expectativa de la empresa.</p>
+<p><strong>Comprobación.</strong> Si una afirmación depende de la expectativa propia, es valor neto realizable; si depende del mercado, es valor razonable; si es lo pagado, es costo.</p>
+<p><strong>Error frecuente:</strong> confundir el precio de mercado con el valor neto realizable. Ese precio puede servir de referencia, pero la medición debe reflejar lo que la empresa espera obtener en su operación.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>La diferencia no está en el bien, sino en quién fija el precio y de dónde viene la cifra. Ese criterio te permitirá distinguir las tres medidas cuando aparezcan en un caso.</p></div>
+</div>
+
+<div class="ejercicio">
+<h4>Ejercicio 2. El valor neto realizable de las camisetas básicas</h4>
+<p class="tiempo">Tiempo orientativo: 10 minutos · Trabajo individual</p>
+<p>En esta actividad calcularás el valor neto realizable de una línea y determinarás qué valor presenta el balance. Supongamos que las camisetas básicas de Costa Verde son 200 unidades con un costo de $10,00 cada una. El precio de venta estimado es $12,50 por unidad y el costo estimado para vender es $0,80 por unidad. Calcula el valor neto realizable de la línea y el valor que debe presentar el balance.</p>
+<p class="ayuda">Resta primero el costo para vender del precio, por unidad. Luego compara el total de la línea con el costo total de la línea.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Valor neto realizable por unidad.</strong> $12,50 − $0,80 = $11,70.</p>
+<p><strong>Valor neto realizable de la línea.</strong> $11,70 × 200 = $2.340,00.</p>
+<p><strong>Costo de la línea.</strong> $10,00 × 200 = $2.000,00.</p>
+<p><strong>Valor del balance.</strong> La cifra menor es el costo, $2.000,00, porque el valor neto realizable es mayor.</p>
+<p><strong>Comprobación.</strong> $2.340,00 es mayor que $2.000,00, así que la línea no tiene pérdida de valor. La diferencia de $340,00 no se reconoce como ganancia en el inventario.</p>
+<p><strong>Interpretación financiera.</strong> Aunque la venta esperada dejaría una ganancia, el inventario se presenta por su costo. La ganancia se reconocerá cuando la venta ocurra.</p>
+<p><strong>Error frecuente:</strong> presentar $2.340,00 porque es la cifra de venta. La regla no sube el inventario por encima de su costo.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>El balance nunca presenta el inventario por encima de su costo. Si el valor neto realizable es mayor, el costo se mantiene.</p></div>
+</div>
+
+<div class="ejercicio">
+<h4>Ejercicio 3. Variante: el precio de las gorras baja</h4>
+<p class="tiempo">Tiempo orientativo: 12 minutos · Trabajo individual</p>
+<p>En esta actividad aplicarás la regla a una variante del caso de Costa Verde. Supongamos que el precio de venta estimado de las gorras baja de $9,00 a $6,50 por unidad, y que el costo estimado para vender sigue en $1,00 por unidad. Las gorras son 80 unidades con un costo de $6,00 cada una. Calcula el valor neto realizable de la línea, el valor que presenta el balance y la pérdida de valor. Después calcula el balance total del inventario con esta variante, manteniendo las otras dos líneas como en la tabla 1.</p>
+<p class="ayuda">El costo total de las gorras es $480,00. Compáralo con el valor neto realizable de la nueva estimación.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Valor neto realizable por unidad.</strong> $6,50 − $1,00 = $5,50.</p>
+<p><strong>Valor neto realizable de la línea.</strong> $5,50 × 80 = $440,00.</p>
+<p><strong>Valor del balance de la línea.</strong> La cifra menor entre $480,00 y $440,00 es $440,00.</p>
+<p><strong>Pérdida de valor de la línea.</strong> $480,00 − $440,00 = $40,00.</p>
+<p><strong>Balance total.</strong> $2.000,00 (básicas) + $1.500,00 (deportivas) + $440,00 (gorras) = $3.940,00.</p>
+<p><strong>Pérdida total.</strong> $4.160,00 − $3.940,00 = $220,00: la pérdida de $180,00 de las deportivas más la de $40,00 de las gorras.</p>
+<p><strong>Comprobación.</strong> La suma de las pérdidas por línea ($180,00 + $40,00) coincide con la diferencia entre el costo total y el balance total.</p>
+<p><strong>Interpretación financiera.</strong> Un precio más bajo convierte en pérdida una línea que antes no la tenía. Por eso la medición se rehace en cada cierre, con la mejor estimación de ese momento.</p>
+<p><strong>Error frecuente:</strong> olvidar el costo estimado para vender al recalcular. Si se calcula $6,50 × 80 = $520,00, se concluye falsamente que no hay pérdida.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>Cada cambio en el precio estimado cambia el valor neto realizable de la línea afectada. Revisa siempre el costo para vender antes de comparar.</p></div>
+</div>
+
+<div class="ejercicio">
+<h4>Ejercicio 4. Comparar por total o por línea</h4>
+<p class="tiempo">Tiempo orientativo: 12 minutos · Trabajo individual</p>
+<p>En esta actividad compararás dos formas de presentar el inventario de Costa Verde y justificarás cuál aplica la regla. Usa las cifras de la tabla 1. Primero calcula el balance si comparas el costo total con el valor neto realizable total. Después calcula el balance si comparas línea por línea. Explica qué información oculta la primera forma.</p>
+<p class="ayuda">Suma los costos totales y los valores netos realizables totales. Después compara cada línea por separado con sus propias cifras.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Comparación por total.</strong> Costo total $4.160,00; valor neto realizable total $4.480,00. La cifra menor es $4.160,00. El balance mostraría $4.160,00 y no habría pérdida.</p>
+<p><strong>Comparación por línea.</strong> Básicas $2.000,00; deportivas $1.500,00; gorras $480,00. El balance es $3.980,00 y la pérdida es $180,00.</p>
+<p><strong>Comprobación.</strong> La diferencia entre las dos formas es $4.160,00 − $3.980,00 = $180,00, es decir, la pérdida de las deportivas.</p>
+<p><strong>Interpretación financiera.</strong> La comparación por total oculta la pérdida porque el valor neto realizable de las básicas cubre el déficit de las deportivas. Sin embargo, la pérdida existe: las deportivas no se recuperarán por su costo. La regla se aplica por elemento.</p>
+<p><strong>Error frecuente:</strong> pensar que, si el total no pierde, no hay que ajustar. El total puede ocultar pérdidas de líneas concretas.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>La regla protege al balance de la compensación entre productos. Antes de concluir que no hay pérdida, pregúntate si la comparación se hizo por elemento.</p></div>
+</div>
+
+<div class="ejercicio">
+<h4>Ejercicio 5. Declarar lo que falta</h4>
+<p class="tiempo">Tiempo orientativo: 10 minutos · Trabajo individual</p>
+<p>En esta actividad identificarás qué información falta para medir el inventario de una línea y justificarás tu conclusión. Supongamos que Costa Verde tiene un lote de 50 gorras de otra marca con un costo de $5,00 cada una, pero no tiene un documento que respalde el precio de venta estimado de esas gorras, ni registro de los gastos para venderlas. La gerencia dice que «deben valer unos $6,00». Decide qué conclusión es defendible: si puedes presentar el lote, por qué y qué información te permitiría medirlo mejor.</p>
+<p class="ayuda">Distingue lo que el caso te da (costo y cantidad) de lo que solo se afirma (el precio estimado y la falta de gastos de venta). Una cifra dicha en voz alta no es un documento.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Lo que sabes.</strong> El costo del lote es 50 × $5,00 = $250,00, porque el costo por unidad y la cantidad están dados.</p>
+<p><strong>Lo que no puedes concluir.</strong> No puedes afirmar que el valor neto realizable sea $300,00 (50 × $6,00), porque esa cifra no tiene un documento de respaldo ni incluye gastos de venta. Tampoco puedes afirmar que no hay pérdida.</p>
+<p><strong>Conclusión defendible.</strong> El lote no puede medirse con seguridad al valor neto realizable. Si la estimación de $6,00 se confirma con un precio documentado y con los gastos de venta, el balance presentará la cifra menor entre $250,00 y ese valor.</p>
+<p><strong>Información que resolvería el caso.</strong> Una lista de precios o una oferta firme de un cliente, y una estimación documentada de los gastos de venta.</p>
+<p><strong>Interpretación financiera.</strong> Presentar $300,00 o $250,00 sin soporte puede llevar a un balance que no se puede justificar ante un auditor o un banco.</p>
+<p><strong>Error frecuente:</strong> presentar la cifra de la gerencia como si fuera un dato. Una estimación sin soporte no es una medición confiable.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>Cuando falta un dato, no lo completes con una cifra cómoda. Declara qué puedes concluir, qué no puedes concluir y qué documento permitiría resolverlo.</p></div>
+</div>
+
+<h3>7. Cierre de la sesión</h3>
+<p>Volvamos a la pregunta de la apertura: ¿qué cifra presenta el balance de Costa Verde? La respuesta es $3.980,00, no $4.160,00 ni $4.480,00. Cada línea se mide con su propio costo y su propio valor neto realizable, y el balance toma la cifra menor de cada una. La comparación por total habría ocultado una pérdida de $180,00 en las camisetas deportivas. Aprendiste también que el valor neto realizable es una estimación de la propia empresa, que se revisa en cada cierre, y que el valor razonable es otra medida, con otra lógica.</p>
+<p>La sesión 02 cambia el foco: ahora te preguntarás cómo sabe una empresa, durante el mes, cuántas unidades tiene y cuánto le costaron. Esa pregunta es la que hace posible calcular el costo de ventas y el inventario final que la regla de hoy necesita.</p>
+<p>Para revisar por dificultad: si confundes las dos cifras de la camiseta, relee la sección 1 y la pausa correspondiente; si no sabes cuándo se compara por elemento, relee la sección 3 y el ejercicio 4; si el cálculo con gastos de venta te falla, revisa el cálculo 1 y el ejercicio 3. Para cualquier término, consulta el Glosario de la semana.</p>
+</section>
+
+
+<section class="pestana" id="eval1" data-panel="eval1" aria-labelledby="t-eval1">
+<h2 id="t-eval1">Evaluación de la sesión 01 · Medir el inventario</h2>
+<p class="meta">Semana 9 · Unidad 3 · 15 preguntas de opción múltiple</p>
+<div class="quiz" data-eval="1"></div>
+</section>
+
+<section class="pestana" id="ses02" data-panel="ses02">
+<h2>Sesión 02 · Sistemas de registro de inventarios: periódico y permanente</h2>
+<p class="meta">Semana 9 · Unidad 3 · Sistemas de contabilización de inventarios, periódico y permanente (sesión global 22) · Tiempo orientativo: 120 minutos</p>
+
+<div class="nota-lateral">
+<h3>Antes de empezar</h3>
+<p>Costa Verde compra y vende camisetas básicas durante todo el mes de septiembre. Supongamos que cada venta sale de la bodega en el momento en que el cliente retira la mercadería. Al final del mes, la gerente quiere saber tres cosas: cuánto costaron las camisetas que vendió, cuánto le queda en bodega y si el balance refleja lo que realmente tiene. Para responder necesita un sistema de registro. Dos sistemas distintos pueden llegar al mismo resultado, pero entregan la información en momentos distintos. Esta sesión te muestra en qué se diferencian, qué información entrega cada uno durante el mes y cuándo conviene uno u otro.</p>
+<p>Al terminar podrás describir cómo funciona el sistema periódico y el permanente; determinar el costo de ventas por el sistema periódico a partir del inventario inicial, las compras y el inventario final; explicar qué información tiene el sistema permanente en cada momento del período; y decidir, en una situación concreta, cuál de los dos sistemas responde mejor a lo que la empresa necesita saber.</p>
+<p><strong>Distribución orientativa:</strong> apertura 5 minutos; explicación con pausas 40; cinco ejercicios 50; evaluación y revisión 20; cierre 5.</p>
+</div>
+
+<h3>1. Un ejemplo antes de los nombres: el puesto de dulces</h3>
+<p>Imagina un puesto en la feria que empieza el día con 10 chocolates. Por la mañana vende 3. Por la tarde vende 2 más. Al final del día quieres saber cuántos chocolates quedan. Tienes dos formas de saberlo. La primera es anotar cada venta en una libreta en el momento en que ocurre: 10 menos 3 da 7, y 7 menos 2 da 5. La segunda es esperar al final del día, contar los chocolates que quedan en la bandeja y deducir cuántos salieron: si quedan 5, salieron 5.</p>
+<p>Las dos formas llegan al mismo número, pero no ofrecen la misma información. Con la libreta sabes en cualquier momento cuántos chocolates tienes. Con el conteo final solo sabes la cifra al cierre. Esa diferencia, aplicada a mercadería que cuesta dinero, es el corazón de esta sesión. En la contabilidad de inventarios esas dos formas tienen nombres: el <strong>sistema permanente</strong>, que anota cada movimiento al momento, y el <strong>sistema periódico</strong>, que determina el resultado al cierre.</p>
+
+<div class="concepto">
+<h4>Pausa para razonar: ¿cuándo sabe el puesto cuántos chocolates tiene?</h4>
+<p>Supongamos que, a mitad de la tarde, el dueño del puesto quiere saber cuántos chocolates tiene en la bandeja. Escribe qué forma de registro le permitiría responder en ese momento y qué tendría que hacer para confirmarlo.</p>
+<p class="ayuda">Piensa en si la cifra se va actualizando con cada venta o solo se conoce cuando alguien cuenta la bandeja.</p>
+<details class="solucion"><summary>Respuesta guía</summary>
+<p>Con la libreta, que anota cada venta al momento, el dueño sabe la cifra a mitad de la tarde: 10 menos 3 menos las ventas de la tarde hasta ese momento. Con el conteo al cierre no puede saberla sin contar la bandeja. Para confirmar la cifra de la libreta, el dueño cuenta la bandeja en ese momento y compara. Criterio de revisión: tu respuesta debe distinguir entre saber la cifra en cualquier momento y conocerla solo al cierre.</p>
+</details>
+</div>
+
+<h3>2. Un registro, dos momentos de información</h3>
+<p>Todo inventario tiene dos cifras que la empresa necesita conocer: cuántas unidades tiene y cuánto le costaron. Un sistema de registro decide cuándo se actualizan esas cifras. En el <strong>sistema periódico</strong>, el inventario no se actualiza con cada venta. Las compras se acumulan en una cuenta de compras durante el período, y el inventario final se conoce con un recuento físico al cierre. El costo de ventas se determina al final, por diferencia. En el <strong>sistema permanente</strong>, en cambio, cada compra aumenta el inventario y cada venta lo disminuye en el mismo momento. El costo de ventas se conoce en cada operación, y el saldo del inventario puede consultarse en cualquier fecha del período.</p>
+<p>Ninguno de los dos sistemas es «más verdadero» que el otro. Son formas de registrar y de informar. Lo que cambia es qué sabe la empresa mientras el período está en curso, qué puede comprobar en cada momento y cuánto trabajo exige el registro. La medición del inventario al cierre, en cambio, sigue la regla de la sesión 01: la cifra menor entre costo y valor neto realizable, sin importar el sistema que se usó para registrar.</p>
+
+<h3>3. El caso de septiembre</h3>
+<p>Para comparar los sistemas usaremos el mismo caso con los dos. Supongamos que, en septiembre, Costa Verde registra los siguientes movimientos de camisetas básicas. Todos los importes son sin IVA, como en toda la semana. Al inicio del mes, la empresa tiene 100 camisetas con un costo de $10,00 cada una. El 5 de septiembre compra 200 camisetas a $11,00 cada una, a crédito. El 12 vende 150 a $16,00 cada una. El 20 compra 100 más a $12,00 cada una, también a crédito. El 25 vende 120 a $17,00 cada una. Al cierre, el recuento físico da 130 camisetas en bodega, y el costo de esas 130 unidades, valorado con el método que se explica en la sesión 03, es de $1.530,00.</p>
+
+<div class="tabla-wrap"><table>
+<caption>Tabla 2. Movimientos de camisetas básicas de Costa Verde en septiembre (dólares sin IVA; supuestos didácticos)</caption>
+<thead><tr><th>Fecha</th><th>Movimiento</th><th>Unidades</th><th>Costo o precio por unidad</th><th>Importe</th></tr></thead>
+<tbody>
+<tr><td>1 de septiembre</td><td>Inventario inicial (al costo)</td><td>100</td><td>$10,00</td><td>$1.000,00</td></tr>
+<tr><td>5 de septiembre</td><td>Compra a crédito</td><td>200</td><td>$11,00</td><td>$2.200,00</td></tr>
+<tr><td>12 de septiembre</td><td>Venta (al precio de venta)</td><td>150</td><td>$16,00</td><td>$2.400,00</td></tr>
+<tr><td>20 de septiembre</td><td>Compra a crédito</td><td>100</td><td>$12,00</td><td>$1.200,00</td></tr>
+<tr><td>25 de septiembre</td><td>Venta (al precio de venta)</td><td>120</td><td>$17,00</td><td>$2.040,00</td></tr>
+<tr><td>30 de septiembre</td><td>Recuento físico y valor del inventario final</td><td>130</td><td>valor de $1.530,00</td><td>$1.530,00</td></tr>
+</tbody></table></div>
+
+<p>La tabla distingue tres tipos de cifra: el costo de lo que entra, el precio de lo que se vende y el recuento de lo que queda. Las unidades también deben cuadrar: 100 + 200 + 100 − 150 − 120 = 130, que coincide con el recuento. Esa coincidencia es la base de la comparación: los dos sistemas deben llegar a la misma cantidad de unidades, aunque lleguen por caminos distintos. Observa que la tabla registra las ventas a su precio. El costo de lo vendido es otra cifra, y la calcularás más adelante.</p>
+
+<h3>4. El costo de ventas con el sistema periódico</h3>
+<p>Con el sistema periódico, la empresa no registra el costo de cada venta en el momento en que ocurre. Lo calcula al cierre con una fórmula que conviene escribir siempre igual: <strong>costo de ventas = inventario inicial + compras del período − inventario final</strong>. Traducida a palabras, la fórmula dice que lo que la empresa tenía al empezar, más lo que compró, se reparte entre lo que vendió y lo que queda. Si conoces dos de los tres términos, obtienes el tercero.</p>
+<p>En el caso de septiembre, el inventario inicial es $1.000,00 y las compras del mes suman $2.200,00 + $1.200,00 = $3.400,00. El inventario final, según el recuento y su valoración, es $1.530,00. Con esa información calculamos el costo de ventas.</p>
+
+<div class="concepto">
+<h4>Cálculo 3. Costo de ventas por el sistema periódico</h4>
+<p><strong>Situación.</strong> Costa Verde quiere conocer, al cierre de septiembre, cuánto le costaron las camisetas vendidas en el mes.</p>
+<p><strong>Supuestos y finalidad.</strong> Supongamos que el recuento de 130 unidades está valorado en $1.530,00 con el método de la sesión 03. El cálculo muestra la lógica de determinar el costo por diferencia que usa el sistema periódico.</p>
+<p><strong>Qué buscamos.</strong> El costo de ventas del mes, en dólares.</p>
+<p><strong>Datos y origen.</strong> Inventario inicial, $1.000,00; compras del mes, $3.400,00 (tabla 2); inventario final por recuento, $1.530,00.</p>
+<p><strong>Por qué esta operación.</strong> En el sistema periódico el costo de ventas no se registra en cada venta. Se obtiene al cierre por diferencia entre lo que estaba disponible para vender y lo que queda en bodega.</p>
+<p><strong>Procedimiento.</strong></p>
+<div class="calc">Disponible para vender = $1.000,00 + $3.400,00 = $4.400,00
+Costo de ventas = $4.400,00 − $1.530,00 = $2.870,00</div>
+<p><strong>Resultado.</strong> El costo de ventas de septiembre es $2.870,00.</p>
+<p><strong>Comprobación.</strong> El costo de ventas más el inventario final debe ser igual a lo disponible para vender: $2.870,00 + $1.530,00 = $4.400,00. Es una comprobación de la suma, que confirma la coherencia del cálculo; no prueba que el recuento esté bien valorado.</p>
+<p><strong>Interpretación financiera.</strong> De los $4.400,00 que la empresa tenía disponibles para vender, $2.870,00 salieron con las camisetas vendidas y $1.530,00 siguen en bodega. El costo de ventas depende del recuento: si el recuento estuviera mal, el costo de ventas también estaría mal. Esa es la debilidad del sistema periódico, porque no existe una cifra de costo de ventas independiente del recuento.</p>
+</div>
+
+<h3>5. El costo de ventas con el sistema permanente</h3>
+<p>En el sistema permanente, cada venta lleva asociado su costo en el momento en que ocurre. El costo de ventas del período es la suma de los costos de todas las ventas. Para conocer el costo de cada salida se necesita un registro de entradas y salidas, llamado <strong>kárdex</strong>. En la sesión 03 aprenderás a llevarlo con el método FIFO. Por ahora basta saber que el kárdex entrega el costo de cada salida.</p>
+<p>Supongamos que el kárdex de Costa Verde, llevado con el método FIFO, registra los costos de las dos ventas del mes: $1.550,00 para la venta del 12 de septiembre y $1.320,00 para la del 25 de septiembre.</p>
+
+<div class="concepto">
+<h4>Cálculo 4. Costo de ventas por el sistema permanente</h4>
+<p><strong>Situación.</strong> Costa Verde quiere conocer el costo de ventas del mes con el sistema permanente, que actualiza el inventario con cada movimiento.</p>
+<p><strong>Supuestos y finalidad.</strong> Supongamos que el kárdex entrega el costo de cada una de las dos ventas. El cálculo muestra que, con los mismos movimientos, el costo de ventas acumulado coincide con el del sistema periódico cuando el método es FIFO.</p>
+<p><strong>Qué buscamos.</strong> El costo de ventas del mes, sumando el costo de cada venta, en dólares.</p>
+<p><strong>Datos y origen.</strong> Costo de la venta del 12 de septiembre ($1.550,00) y costo de la venta del 25 de septiembre ($1.320,00), según el kárdex del caso.</p>
+<p><strong>Por qué esta operación.</strong> En el sistema permanente el costo de ventas se acumula venta por venta. La suma de esos costos es el costo de ventas del período.</p>
+<p><strong>Procedimiento.</strong></p>
+<div class="calc">Costo de ventas del 12 de septiembre = $1.550,00
+Costo de ventas del 25 de septiembre = $1.320,00
+Costo de ventas del mes = $1.550,00 + $1.320,00 = $2.870,00</div>
+<p><strong>Resultado.</strong> $2.870,00, igual al del cálculo 3.</p>
+<p><strong>Comprobación.</strong> Con el sistema permanente, el inventario final debe ser $4.400,00 − $2.870,00 = $1.530,00, la misma cifra del recuento valorado. La coincidencia confirma el costo de ventas.</p>
+<p><strong>Interpretación financiera.</strong> Con FIFO, los dos sistemas dan la misma cifra de costo de ventas y de inventario final en este caso. Esa coincidencia no vale para todos los métodos: con el promedio ponderado, que se estudia en la semana 10, los resultados pueden diferir entre sistemas.</p>
+</div>
+
+<h3>6. Qué información entrega cada sistema</h3>
+<p>Los dos cálculos llegan a $2.870,00, pero la empresa los obtiene de manera distinta y en momentos distintos. La tabla 3 resume esas diferencias para que puedas comparar sin depender de la memoria.</p>
+
+<div class="tabla-wrap"><table>
+<caption>Tabla 3. Comparación de los sistemas periódico y permanente</caption>
+<thead><tr><th>Aspecto</th><th>Sistema periódico</th><th>Sistema permanente</th></tr></thead>
+<tbody>
+<tr><td>Cuándo se actualiza el inventario</td><td>Al cierre del período, con el recuento</td><td>En cada compra y en cada venta</td></tr>
+<tr><td>Cómo se registra la compra</td><td>En una cuenta de compras del período</td><td>Directamente en la cuenta de inventario</td></tr>
+<tr><td>Cuándo se conoce el costo de ventas</td><td>Al cierre, por diferencia</td><td>En cada venta, por el kárdex</td></tr>
+<tr><td>Qué información hay durante el mes</td><td>Compras acumuladas; no hay un saldo de inventario confiable para una fecha intermedia</td><td>Saldo de inventario y costo de ventas en cualquier fecha</td></tr>
+<tr><td>Qué puede detectar</td><td>Faltantes solo cuando se hace el recuento y se compara con lo disponible</td><td>Diferencias entre el saldo del kárdex y el recuento físico</td></tr>
+<tr><td>Trabajo de registro y control</td><td>Menos registro durante el mes; mayor dependencia del recuento</td><td>Más registro; más control y más información en cada momento</td></tr>
+</tbody></table></div>
+
+<p>Observa las dos últimas filas. El sistema periódico exige menos registro durante el mes, pero deja a la empresa sin un saldo confiable en las fechas intermedias y convierte el recuento en la única prueba. El sistema permanente exige más registro, pero permite comparar el saldo del kárdex con el recuento en cualquier momento y detectar diferencias antes del cierre. Por eso las empresas con mercadería de alto valor o con muchos movimientos suelen preferir el sistema permanente.</p>
+
+<div class="concepto">
+<h4>Pausa para razonar: ¿qué pasa con un faltante?</h4>
+<p>Supongamos que el recuento de septiembre diera 120 unidades en lugar de 130, y que la empresa valorara el inventario final en $1.420,00. Antes de seguir, decide qué ocurre con el costo de ventas en el sistema periódico, que no registra cada salida durante el mes.</p>
+<p class="ayuda">Piensa en la fórmula del sistema periódico y en lo que pasa con el inventario final cuando baja.</p>
+<details class="solucion"><summary>Respuesta guía</summary>
+<p>El inventario final baja de $1.530,00 a $1.420,00. Como el costo de ventas es lo disponible menos el inventario final, el costo de ventas sube: $4.400,00 − $1.420,00 = $2.980,00. El faltante no aparece como una partida separada; queda mezclado dentro del costo de ventas. Criterio de revisión: tu respuesta debe explicar que un inventario final menor eleva el costo de ventas en el sistema periódico, y por qué ese efecto puede pasar inadvertido.</p>
+</details>
+</div>
+
+<h3>7. Cinco ejercicios sobre los sistemas</h3>
+
+<div class="ejercicio">
+<h4>Ejercicio 1. Identificar el sistema</h4>
+<p class="tiempo">Tiempo orientativo: 8 minutos · Trabajo individual</p>
+<p>En esta actividad identificarás qué sistema de registro describe cada situación y justificarás tu respuesta. Situación A: una tienda de repuestos registra cada salida de mercadería en una tarjeta de existencias y sabe cuánto tiene en cualquier día. Situación B: una papelería cuenta sus productos una vez al mes y calcula el costo de lo vendido con la diferencia entre lo que tenía, lo que compró y lo que queda. Para cada situación, indica el sistema y el momento en que la empresa conoce su costo de ventas.</p>
+<p class="ayuda">Pregúntate si el inventario se actualiza con cada movimiento o solo al cierre, y si el costo de ventas se obtiene en cada venta o por diferencia.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Situación A: sistema permanente.</strong> La tienda actualiza el inventario con cada salida y sabe su saldo en cualquier día. El costo de ventas se conoce en cada venta.</p>
+<p><strong>Situación B: sistema periódico.</strong> La papelería cuenta una vez al mes y obtiene el costo de lo vendido por diferencia. El costo de ventas se conoce al cierre.</p>
+<p><strong>Comprobación.</strong> La pregunta clave es el momento en que la empresa conoce su saldo y su costo de ventas.</p>
+<p><strong>Error frecuente:</strong> confundir el recuento con el sistema permanente. El recuento se hace en los dos sistemas; lo que cambia es si el saldo se mantiene al día durante el período.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>La distinción está en el momento en que la empresa actualiza sus cifras, no en el número de recuentos.</p></div>
+</div>
+
+<div class="ejercicio">
+<h4>Ejercicio 2. Costo de ventas con el periódico</h4>
+<p class="tiempo">Tiempo orientativo: 10 minutos · Trabajo individual</p>
+<p>En esta actividad calcularás el costo de ventas por el sistema periódico. Supongamos que una empresa tiene un inventario inicial de $2.500,00, compra mercadería por $6.800,00 durante el mes y, al cierre, el recuento valorado da un inventario final de $2.100,00. Calcula el total disponible para vender y el costo de ventas del mes. Explica por qué la compra no es el costo de ventas.</p>
+<p class="ayuda">Usa la fórmula de la sección 4 y escribe primero el total disponible para vender.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Disponible para vender.</strong> $2.500,00 + $6.800,00 = $9.300,00.</p>
+<p><strong>Costo de ventas.</strong> $9.300,00 − $2.100,00 = $7.200,00.</p>
+<p><strong>Comprobación.</strong> $7.200,00 + $2.100,00 = $9.300,00. La suma coincide con lo disponible.</p>
+<p><strong>Interpretación financiera.</strong> La compra de $6.800,00 no es el costo de ventas, porque parte de lo comprado sigue en bodega y parte del inventario inicial también se vendió. El costo de ventas sale de la diferencia.</p>
+<p><strong>Error frecuente:</strong> tomar las compras como costo de ventas. Ese error ignora el inventario inicial y el inventario final.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>En el sistema periódico, el costo de ventas es una diferencia. Si el inventario final cambia, el costo de ventas cambia en sentido contrario.</p></div>
+</div>
+
+<div class="ejercicio">
+<h4>Ejercicio 3. Variante: un faltante en el recuento</h4>
+<p class="tiempo">Tiempo orientativo: 12 minutos · Trabajo individual</p>
+<p>En esta actividad analizarás el efecto de un faltante sobre el costo de ventas en el sistema periódico. Supongamos que el caso de septiembre cambia solo en el recuento: en lugar de 130 camisetas, la bodega tiene 120, valoradas en $1.420,00. Calcula el costo de ventas por el sistema periódico y compáralo con el del cálculo 3. Explica de dónde sale la diferencia.</p>
+<p class="ayuda">Mantén el inventario inicial y las compras. Solo cambia el inventario final.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Costo de ventas.</strong> $4.400,00 − $1.420,00 = $2.980,00.</p>
+<p><strong>Comparación.</strong> El costo de ventas sube en $110,00, de $2.870,00 a $2.980,00.</p>
+<p><strong>Origen de la diferencia.</strong> Las 10 camisetas que faltan tienen un costo de $11,00 cada una: 10 × $11,00 = $110,00. El sistema periódico no registró su salida en el momento de la venta, y el faltante queda dentro del costo de ventas.</p>
+<p><strong>Comprobación.</strong> $2.980,00 + $1.420,00 = $4.400,00. La suma se mantiene.</p>
+<p><strong>Interpretación financiera.</strong> En el sistema periódico, un faltante no aparece como partida separada: se confunde con el costo de ventas. Por eso el recuento debe investigarse, porque el costo de ventas que se presenta incluye una pérdida que no es una venta.</p>
+<p><strong>Error frecuente:</strong> pensar que un inventario final menor reduce el costo de ventas. Ocurre lo contrario: un inventario final menor eleva el costo de ventas.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>Un inventario final menor hace subir el costo de ventas en el periódico. Lo que parece una venta puede ser, en parte, un faltante.</p></div>
+</div>
+
+<div class="ejercicio">
+<h4>Ejercicio 4. Qué sistema conviene a cada negocio</h4>
+<p class="tiempo">Tiempo orientativo: 10 minutos · Trabajo individual</p>
+<p>En esta actividad compararás los dos sistemas en tres negocios y justificarás cuál conviene a cada uno. Negocio A: una concesionaria que vende pocos vehículos de alto valor al mes y quiere conocer el costo de cada venta de inmediato. Negocio B: una tienda de barrio con cientos de productos de bajo valor, con movimientos diarios numerosos. Negocio C: una distribuidora con muchos movimientos y un sistema informático que registra cada salida al momento. Para cada uno, elige el sistema y explica el criterio.</p>
+<p class="ayuda">Piensa en el valor de cada unidad, el número de movimientos y la necesidad de conocer el saldo en una fecha intermedia.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Negocio A: permanente.</strong> Cada vehículo tiene un valor alto y la concesionaria necesita el costo de cada venta para medir su margen. El permanente lo entrega en el momento de la operación.</p>
+<p><strong>Negocio B: periódico.</strong> Con cientos de productos de bajo valor, llevar un kárdex de cada movimiento puede costar más que el beneficio de conocer el saldo a diario. El recuento periódico y la diferencia suelen bastar, si el control es adecuado.</p>
+<p><strong>Negocio C: permanente.</strong> El sistema informático registra cada salida a un costo bajo, así que el permanente es viable y ofrece información en cada momento.</p>
+<p><strong>Comprobación.</strong> La elección responde a dos preguntas: cuánto vale cada unidad y qué información necesita la gerencia durante el período.</p>
+<p><strong>Error frecuente:</strong> elegir el sistema solo por costumbre o por el tamaño de la empresa. Lo que decide es el uso de la información y el costo de registrarla.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>No hay un sistema que sea siempre mejor. Cada uno responde a una necesidad de información distinta.</p></div>
+</div>
+
+<div class="ejercicio">
+<h4>Ejercicio 5. Lo que el recuento puede y no puede concluir</h4>
+<p class="tiempo">Tiempo orientativo: 10 minutos · Trabajo individual</p>
+<p>En esta actividad identificarás qué puede concluirse de un recuento y qué información falta para concluir más. Supongamos que, al cierre de un mes, el recuento de una empresa que usa el sistema permanente coincide exactamente con el saldo del kárdex en unidades. El dueño dice: «Entonces el costo de ventas del mes es correcto». Decide qué puede concluirse y qué no, y qué información adicional permitiría confirmar el costo de ventas.</p>
+<p class="ayuda">Separa la cantidad del costo. Una coincidencia de unidades no prueba el costo correcto de cada unidad ni que cada venta esté bien clasificada.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Lo que puede concluirse.</strong> No hay diferencia de cantidad entre el registro y el recuento. Eso reduce la posibilidad de un faltante o de una salida no anotada.</p>
+<p><strong>Lo que no puede concluirse.</strong> No puede afirmarse que el costo de ventas sea correcto. Las unidades pueden coincidir y, aun así, tener costos mal asignados por una factura mal leída, o ventas registradas en otro período.</p>
+<p><strong>Información que permitiría confirmar.</strong> Los documentos de compra con sus costos por unidad, la valoración del kárdex y una revisión de las salidas con sus fechas.</p>
+<p><strong>Comprobación.</strong> Una coincidencia de cantidades y un costo correcto son dos cosas distintas.</p>
+<p><strong>Error frecuente:</strong> concluir que, si el recuento coincide, todo el inventario está bien. La prueba verifica solo una parte.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>Un recuento compara cantidades. El costo de ventas exige, además, comprobar el costo de cada unidad y la clasificación de cada movimiento.</p></div>
+</div>
+
+<h3>8. Cierre de la sesión</h3>
+<p>Volvamos a la gerente de Costa Verde, que quería saber cuánto le costaron las camisetas vendidas en septiembre y cuántas tiene en bodega. Por el sistema periódico lo sabe al cierre, con el recuento y la diferencia: $2.870,00 de costo de ventas y $1.530,00 de inventario final. Por el sistema permanente lo sabe en cada venta y en cualquier fecha, con el mismo resultado si el método es FIFO. La diferencia está en el momento de la información, en el trabajo de registro y en la capacidad de detectar faltantes antes de cerrar.</p>
+<p>La sesión 03 completa esta historia. Aprenderás a llevar el kárdex con FIFO, a calcular el costo de cada salida y el saldo final, y a usar esa cifra para aplicar la regla de la sesión 01. Ese es el paso que une los dos sistemas con la medición del balance.</p>
+<p>Para revisar por dificultad: si no distingues el momento de actualización de cada sistema, relee la sección 2 y el ejercicio 1; si el costo de ventas periódico te falla, revisa el cálculo 3 y el ejercicio 2; si no ves por qué un faltante sube el costo de ventas, relee la sección 4 y el ejercicio 3. Para cualquier término, consulta el Glosario de la semana.</p>
+</section>
+
+
+<section class="pestana" id="eval2" data-panel="eval2" aria-labelledby="t-eval2">
+<h2 id="t-eval2">Evaluación de la sesión 02 · Sistemas periódico y permanente</h2>
+<p class="meta">Semana 9 · Unidad 3 · 15 preguntas de opción múltiple</p>
+<div class="quiz" data-eval="2"></div>
+</section>
+
+<section class="pestana" id="ses03" data-panel="ses03">
+<h2>Sesión 03 · El método FIFO, el kárdex y la medición final del inventario</h2>
+<p class="meta">Semana 9 · Unidad 3 · Método primeras entradas, primeras salidas (FIFO), registro en el kárdex y aplicación de la regla de la cifra menor (sesión global 23) · Tiempo orientativo: 120 minutos</p>
+
+<div class="nota-lateral">
+<h3>Antes de empezar</h3>
+<p>En la sesión 02 viste que Costa Verde necesita conocer el costo de las camisetas que salen de la bodega. Queda una pregunta abierta: si la empresa compró camisetas idénticas a precios distintos en fechas distintas, ¿qué costo corresponde a las que salen hoy? Para responder hace falta un criterio para asignar costos y un registro que lo aplique en cada movimiento. Esta sesión te enseña el método FIFO (primeras entradas, primeras salidas, que en español se llama PEPS) y el kárdex que lo sostiene. Después usarás el saldo final de ese kárdex para medir el inventario con la regla de la sesión 01.</p>
+<p>Al terminar podrás explicar qué supone el método FIFO; llevar un kárdex con entradas, salidas y saldos en unidades y valores; calcular el costo de ventas y el inventario final con FIFO; y aplicar la regla de la cifra menor entre costo y valor neto realizable al saldo del kárdex.</p>
+<p><strong>Distribución orientativa:</strong> apertura 5 minutos; explicación con pausas 40; cinco ejercicios 50; evaluación y revisión 20; cierre 5.</p>
+</div>
+
+<h3>1. Un ejemplo antes del método: dos cajas de huevos</h3>
+<p>Imagina que tienes dos cajas de huevos en tu cocina. La primera la compraste el lunes a $2,00 la docena. La segunda, el jueves, a $2,50 la docena. Hoy vendes una docena a una vecina. ¿Cuánto costó la docena que entregaste? Tu respuesta depende de qué caja decidas que salió. Si dices que salió de la caja del lunes, el costo es $2,00. Si dices que salió de la del jueves, el costo es $2,50.</p>
+<p>Ese es el problema de la asignación de costos. Los huevos son idénticos para la vecina, pero no lo son para el registro, porque tienen costos distintos. Un criterio dice qué costo corresponde a cada salida. El más sencillo de explicar es el de <strong>primeras entradas, primeras salidas</strong>, conocido por su sigla en inglés, FIFO, o por su sigla en español, PEPS: lo que entró primero es lo que se considera salido primero. Con ese criterio, la docena vendida costó $2,00, porque la caja del lunes entró primero.</p>
+<p>Observa que el criterio no obliga a sacar físicamente la caja del lunes. Es una regla para asignar costos en el registro. En muchos negocios de productos que se vencen o cambian de modelo, la salida física coincide con el orden de entrada; en otros, no. Lo que importa para la contabilidad es el costo que se asigna a cada salida.</p>
+
+<div class="concepto">
+<h4>Pausa para razonar: ¿qué costo queda en la cocina?</h4>
+<p>Con el mismo criterio, supón que compraste 10 docenas el lunes a $2,00 y 10 docenas el jueves a $2,50, y que hoy vendiste 12 docenas. Escribe qué costo asignas a las 12 docenas vendidas y cuál es el costo de las docenas que quedan en la cocina.</p>
+<p class="ayuda">Haz una fila con las dos compras en orden. La venta toma primero las docenas de la compra que llegó antes; lo que sobra es el saldo.</p>
+<details class="solucion"><summary>Respuesta guía</summary>
+<p>Las primeras 10 docenas salen de la compra del lunes, a $2,00: $20,00. Las 2 docenas restantes salen de la compra del jueves, a $2,50: $5,00. El costo de las 12 docenas vendidas es $25,00. Quedan 8 docenas de la compra del jueves, cada una a $2,50, con un costo de $20,00. Criterio de revisión: tu respuesta debe agotar primero la compra más antigua y explicar que el saldo conserva el costo de la compra más reciente.</p>
+</details>
+</div>
+
+<h3>2. El kárdex: anotar cada movimiento</h3>
+<p>Para aplicar FIFO en cada operación se usa el <strong>kárdex</strong>. Es una tabla que registra, para cada movimiento, la entrada o la salida, la cantidad, el costo por unidad y el costo total, y después el saldo en unidades y en valor. El kárdex tiene tres bloques: entradas, salidas y saldos. Las entradas aumentan el saldo; las salidas lo disminuyen, con el costo que asigna el método. El saldo que queda después de cada movimiento es el inventario de esa fecha.</p>
+<p>En el kárdex FIFO, el saldo se compone de <strong>capas de costo</strong>. Una capa es un grupo de unidades compradas al mismo costo en la misma fecha. En el ejemplo de la cocina, hay dos capas: 10 docenas a $2,00 y 10 docenas a $2,50. Cuando sale mercadería, se consume primero la capa más antigua. Si esa capa se agota, la salida continúa con la siguiente. Por eso el saldo final no se calcula con un promedio: se obtiene de las capas que quedan.</p>
+
+<h3>3. El caso de septiembre en el kárdex</h3>
+<p>Volvamos a los movimientos de septiembre de Costa Verde, que ya conoces de la sesión 02. Supongamos que el inventario inicial de camisetas básicas es de 100 unidades a $10,00 cada una. El 5 de septiembre compra 200 a $11,00. El 12 vende 150. El 20 compra 100 a $12,00. El 25 vende 120. Todos los importes son sin IVA. La tabla 4 registra cada movimiento con el método FIFO.</p>
+
+<div class="tabla-wrap"><table>
+<caption>Tabla 4. Kárdex FIFO de las camisetas básicas de Costa Verde en septiembre (dólares sin IVA; supuestos didácticos)</caption>
+<thead><tr><th rowspan="2">Fecha</th><th rowspan="2">Movimiento</th><th colspan="3">Entradas o salidas</th><th colspan="3">Saldo</th></tr>
+<tr><th>Unidades</th><th>Costo por unidad</th><th>Costo total</th><th>Unidades</th><th>Capas de costo</th><th>Costo total</th></tr></thead>
+<tbody>
+<tr><td>1 de septiembre</td><td>Saldo inicial</td><td></td><td></td><td></td><td>100</td><td>100 a $10,00</td><td>$1.000,00</td></tr>
+<tr><td>5 de septiembre</td><td>Entrada: compra</td><td>200</td><td>$11,00</td><td>$2.200,00</td><td>300</td><td>100 a $10,00 y 200 a $11,00</td><td>$3.200,00</td></tr>
+<tr><td>12 de septiembre</td><td>Salida: venta de 150 (100 de la primera capa y 50 de la segunda)</td><td>150</td><td>100 a $10,00 y 50 a $11,00</td><td>$1.550,00</td><td>150</td><td>150 a $11,00</td><td>$1.650,00</td></tr>
+<tr><td>20 de septiembre</td><td>Entrada: compra</td><td>100</td><td>$12,00</td><td>$1.200,00</td><td>250</td><td>150 a $11,00 y 100 a $12,00</td><td>$2.850,00</td></tr>
+<tr><td>25 de septiembre</td><td>Salida: venta de 120 (de la capa de $11,00)</td><td>120</td><td>$11,00</td><td>$1.320,00</td><td>130</td><td>30 a $11,00 y 100 a $12,00</td><td>$1.530,00</td></tr>
+</tbody></table></div>
+
+<p>Lee la tabla con cuidado. En la salida del 12 de septiembre, las 150 unidades salen de dos capas: 100 de $10,00 y 50 de $11,00. Por eso el costo de esa salida no es 150 por un único costo. Es 100 × $10,00 + 50 × $11,00 = $1.550,00. Después del movimiento queda una sola capa, de 150 unidades a $11,00, con un saldo de $1.650,00. En la salida del 25 de septiembre, las 120 unidades salen de la capa de $11,00, que tenía 150. Quedan 30 unidades de esa capa y las 100 de la compra del 20. El saldo final es 30 × $11,00 + 100 × $12,00 = $330,00 + $1.200,00 = $1.530,00.</p>
+
+<div class="concepto">
+<h4>Cálculo 5. Costo de la salida del 12 de septiembre con FIFO</h4>
+<p><strong>Situación.</strong> Costa Verde vendió 150 camisetas el 12 de septiembre y necesita el costo de esa salida para calcular la utilidad bruta del mes.</p>
+<p><strong>Supuestos y finalidad.</strong> Supongamos que la empresa aplica FIFO en su registro. El cálculo muestra cómo una salida consume capas de distinto costo.</p>
+<p><strong>Qué buscamos.</strong> El costo total de las 150 unidades vendidas, en dólares.</p>
+<p><strong>Datos y origen.</strong> Saldo inicial de 100 unidades a $10,00 y compra del 5 de septiembre de 200 unidades a $11,00 (tabla 4).</p>
+<p><strong>Por qué esta operación.</strong> FIFO asigna a la salida las unidades más antiguas. Primero se agota la capa de $10,00; después se toma de la capa de $11,00 lo que falta para completar la venta.</p>
+<p><strong>Procedimiento.</strong></p>
+<div class="calc">Unidades de la capa de $10,00: 100 → costo 100 × $10,00 = $1.000,00
+Unidades de la capa de $11,00: 150 − 100 = 50 → costo 50 × $11,00 = $550,00
+Costo de la salida = $1.000,00 + $550,00 = $1.550,00</div>
+<p><strong>Resultado.</strong> El costo de la salida del 12 de septiembre es $1.550,00. Dividido entre las 150 unidades, es un promedio de $10,33 por unidad. Esa cifra es solo una lectura del resultado; el costo asignado es el de cada capa.</p>
+<p><strong>Comprobación.</strong> El saldo después de la salida debe ser $1.000,00 + $2.200,00 − $1.550,00 = $1.650,00, que coincide con la tabla 4. Es una comprobación del saldo por una vía distinta a la de las capas.</p>
+<p><strong>Interpretación financiera.</strong> Con FIFO, las unidades vendidas en la primera salida tienen un costo menor que las compradas después. Si el precio de compra sube, el costo de ventas de un período es más bajo que el costo de las unidades que quedan en bodega. Ese efecto se retoma en la semana 10.</p>
+</div>
+
+<div class="concepto">
+<h4>Cálculo 6. Utilidad bruta de septiembre con el kárdex</h4>
+<p><strong>Situación.</strong> Costa Verde quiere conocer la utilidad bruta de las camisetas básicas en septiembre, es decir, lo que queda de las ventas después de descontar el costo de lo vendido.</p>
+<p><strong>Supuestos y finalidad.</strong> Supongamos que los precios de venta fueron $16,00 el 12 de septiembre y $17,00 el 25, según la tabla 2. El cálculo muestra la relación entre el costo del kárdex y el ingreso de las ventas.</p>
+<p><strong>Qué buscamos.</strong> Las ventas del mes, el costo de ventas y la utilidad bruta, en dólares.</p>
+<p><strong>Datos y origen.</strong> Ventas: 150 × $16,00 y 120 × $17,00. Costo de ventas: $1.550,00 (cálculo 5) y $1.320,00 (kárdex, salida del 25 de septiembre).</p>
+<p><strong>Por qué esta operación.</strong> La utilidad bruta compara el ingreso de las ventas con el costo de lo vendido. No descuenta gastos de operación ni impuestos.</p>
+<p><strong>Procedimiento.</strong></p>
+<div class="calc">Ventas = 150 × $16,00 + 120 × $17,00 = $2.400,00 + $2.040,00 = $4.440,00
+Costo de ventas = $1.550,00 + $1.320,00 = $2.870,00
+Utilidad bruta = $4.440,00 − $2.870,00 = $1.570,00</div>
+<p><strong>Resultado.</strong> La utilidad bruta de septiembre es $1.570,00.</p>
+<p><strong>Comprobación.</strong> El costo de ventas de $2.870,00 coincide con el del cálculo 3 de la sesión 02, obtenido por el sistema periódico. La coincidencia se da porque el método es FIFO y los dos sistemas registran el mismo flujo de unidades.</p>
+<p><strong>Interpretación financiera.</strong> La utilidad bruta no es dinero disponible. Parte de las ventas se cobrará después, y las compras de $3.400,00 se hicieron a crédito y todavía no se pagaron. Confundir la utilidad con el dinero en caja es el error que esta semana quiere evitar.</p>
+</div>
+
+<h3>4. Aplicar la regla de la cifra menor al saldo del kárdex</h3>
+<p>El kárdex da el costo del inventario final: $1.530,00 por 130 unidades. Ese es el costo, la primera de las dos cifras que la sesión 01 pide comparar. Para aplicar la regla falta el valor neto realizable. Supongamos que, al cierre de septiembre, la gerencia estima que cada camiseta básica podrá venderse a $10,50, con un costo estimado para vender de $0,50 por unidad. Esos datos son supuestos del caso.</p>
+
+<div class="concepto">
+<h4>Cálculo 7. Valor del inventario final aplicando la regla de la cifra menor</h4>
+<p><strong>Situación.</strong> Costa Verde debe presentar el inventario final de camisetas básicas en el balance de septiembre. Tiene el costo del kárdex y una estimación de su valor neto realizable.</p>
+<p><strong>Supuestos y finalidad.</strong> Supongamos que el precio de venta estimado es $10,50 por unidad y que el costo estimado para vender es $0,50 por unidad. El cálculo aplica la regla de la NIC 2 a una línea, con la misma lógica de la sesión 01.</p>
+<p><strong>Qué buscamos.</strong> El valor que debe presentar el balance para el inventario final y la pérdida de valor, en dólares.</p>
+<p><strong>Datos y origen.</strong> Costo del saldo final, $1.530,00 (tabla 4), por 130 unidades. Valor neto realizable por unidad: $10,50 − $0,50 = $10,00 (supuesto).</p>
+<p><strong>Por qué esta operación.</strong> La regla exige comparar el costo con el valor neto realizable del mismo elemento y presentar la cifra menor. Aquí el elemento es la línea de camisetas básicas en bodega.</p>
+<p><strong>Procedimiento.</strong></p>
+<div class="calc">Valor neto realizable = 130 × ($10,50 − $0,50) = 130 × $10,00 = $1.300,00
+Costo del saldo final = $1.530,00
+Cifra menor entre ambos = $1.300,00
+Pérdida de valor = $1.530,00 − $1.300,00 = $230,00</div>
+<p><strong>Resultado.</strong> El inventario final se presenta por $1.300,00, y la pérdida de valor es de $230,00.</p>
+<p><strong>Comprobación.</strong> El costo por unidad del saldo es $1.530,00 ÷ 130 = $11,77 (redondeado a dos decimales). Como ese costo es mayor que el valor neto realizable por unidad de $10,00, la conclusión coincide: el costo supera al valor neto realizable y la pérdida es real.</p>
+<p><strong>Interpretación financiera.</strong> La pérdida de $230,00 se explica porque el precio estimado es menor que el costo de las unidades que quedan en bodega, que son las compradas más recientemente a $11,00 y $12,00. Esa pérdida reduce el valor del inventario en el balance. Su registro contable se estudia en la semana 10.</p>
+</div>
+
+<div class="concepto">
+<h4>Pausa para razonar: ¿y si el precio sube?</h4>
+<p>Supongamos que el precio de venta estimado sube a $11,50, con el mismo costo estimado para vender de $0,50. Antes de calcular, anticipa si la pérdida aumenta, disminuye o desaparece. Después calcula el valor del inventario con el nuevo precio.</p>
+<p class="ayuda">Calcula el valor neto realizable por unidad y compáralo con el costo por unidad del saldo, que ya conoces.</p>
+<details class="solucion"><summary>Respuesta guía</summary>
+<p>El valor neto realizable por unidad pasa a ser $11,00 ($11,50 − $0,50). La pérdida disminuye: el valor neto realizable de las 130 unidades es $1.430,00, y la pérdida es $1.530,00 − $1.430,00 = $100,00. La pérdida no desaparece, porque $11,00 sigue por debajo del costo promedio del saldo ($11,77). Criterio de revisión: tu respuesta debe anticipar que la pérdida baja, no que desaparece, y debe calcularla con el valor neto realizable.</p>
+</details>
+</div>
+
+<h3>5. Cinco ejercicios sobre FIFO, el kárdex y la regla</h3>
+
+<div class="ejercicio">
+<h4>Ejercicio 1. Ordenar las capas</h4>
+<p class="tiempo">Tiempo orientativo: 8 minutos · Trabajo individual</p>
+<p>En esta actividad identificarás qué capas consume una salida con FIFO y justificarás el costo asignado. Supongamos que una empresa tiene un saldo inicial de 40 unidades a $5,00, compra 60 a $6,00 y después compra 50 a $7,00. Luego vende 70 unidades. Identifica de qué capas salen esas 70 unidades y calcula el costo de la venta con FIFO.</p>
+<p class="ayuda">Agota primero la capa más antigua y después pasa a la siguiente. Cuenta cuántas unidades te faltan en cada paso.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Capas consumidas.</strong> Primero, 40 unidades de $5,00 (la capa inicial). Después, 30 unidades de $6,00, porque 70 − 40 = 30. Ninguna unidad de $7,00 sale en esta venta.</p>
+<p><strong>Costo de la venta.</strong> 40 × $5,00 = $200,00; 30 × $6,00 = $180,00; total $380,00.</p>
+<p><strong>Saldo que queda.</strong> 30 unidades de $6,00 ($180,00) y 50 de $7,00 ($350,00); total $530,00 en 80 unidades.</p>
+<p><strong>Comprobación.</strong> Entradas: $200,00 + $360,00 + $350,00 = $910,00. Salida $380,00 más saldo $530,00 = $910,00.</p>
+<p><strong>Error frecuente:</strong> promediar los costos de las capas. Ese cálculo da otro resultado y no es FIFO.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>En FIFO el orden de las capas define el costo de la salida. Si no respetas el orden, el resultado puede ser correcto en unidades y falso en valor.</p></div>
+</div>
+
+<div class="ejercicio">
+<h4>Ejercicio 2. Completar un kárdex</h4>
+<p class="tiempo">Tiempo orientativo: 12 minutos · Trabajo individual</p>
+<p>En esta actividad llevarás un kárdex FIFO con tres movimientos y justificarás el saldo final. Supongamos que una empresa tiene un saldo inicial de 100 unidades a $4,00. El día 3 compra 100 unidades a $5,00. El día 8 vende 130 unidades. El día 15 compra 50 unidades a $6,00. Lleva el kárdex con entradas, salidas y saldos, y calcula el saldo final en unidades y en dólares.</p>
+<p class="ayuda">Haz una lista de capas después de cada movimiento. Recuerda que la venta del día 8 consume la capa de $4,00 completa antes de tocar la de $5,00.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Día 3.</strong> Saldo: 100 a $4,00 y 100 a $5,00; total 200 unidades y $900,00.</p>
+<p><strong>Día 8.</strong> Salida de 130: 100 a $4,00 ($400,00) y 30 a $5,00 ($150,00); costo $550,00. Queda 70 unidades a $5,00, con valor de $350,00.</p>
+<p><strong>Día 15.</strong> Entrada de 50 a $6,00 ($300,00). Saldo: 70 a $5,00 y 50 a $6,00; total 120 unidades y $650,00.</p>
+<p><strong>Comprobación.</strong> Entradas totales: $400,00 + $500,00 + $300,00 = $1.200,00. Salida $550,00 más saldo $650,00 = $1.200,00. Unidades: 100 + 100 + 50 − 130 = 120.</p>
+<p><strong>Error frecuente:</strong> aplicar el costo de $5,00 a toda la salida del día 8, lo que daría $650,00 y dejaría un saldo mal valorado.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>El kárdex se completa movimiento a movimiento. Cada salida deja un saldo que es la base del siguiente movimiento.</p></div>
+</div>
+
+<div class="ejercicio">
+<h4>Ejercicio 3. Variante: un precio de venta más alto</h4>
+<p class="tiempo">Tiempo orientativo: 12 minutos · Trabajo individual</p>
+<p>En esta actividad aplicarás la regla de la cifra menor a una variante del caso de septiembre. Supongamos que el caso de la sesión 03 se mantiene, pero el precio de venta estimado de las camisetas básicas sube a $11,50, con un costo estimado para vender de $0,50 por unidad. Calcula el valor neto realizable del saldo final, el valor que debe presentar el balance y la pérdida de valor. Compara con el cálculo 7.</p>
+<p class="ayuda">Multiplica las 130 unidades por el valor neto realizable por unidad y compáralo con el costo de $1.530,00.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Valor neto realizable por unidad.</strong> $11,50 − $0,50 = $11,00.</p>
+<p><strong>Valor neto realizable del saldo.</strong> 130 × $11,00 = $1.430,00.</p>
+<p><strong>Valor del balance.</strong> La cifra menor entre $1.530,00 y $1.430,00 es $1.430,00.</p>
+<p><strong>Pérdida de valor.</strong> $1.530,00 − $1.430,00 = $100,00.</p>
+<p><strong>Comprobación.</strong> La pérdida baja de $230,00 a $100,00. La diferencia de $130,00 entre los valores netos realizables ($1.430,00 − $1.300,00) es 130 unidades por el aumento de $1,00 por unidad.</p>
+<p><strong>Interpretación financiera.</strong> Un precio más alto reduce la pérdida, pero no la elimina: el valor neto realizable por unidad ($11,00) sigue por debajo del costo promedio del saldo ($11,77). Esa diferencia es la que se presenta en el balance.</p>
+<p><strong>Error frecuente:</strong> concluir que, si el precio sube, el balance vuelve al costo. La regla compara el costo del saldo con el valor neto realizable, no con el precio de venta.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>Una mejora de precio reduce la pérdida solo en la medida en que el valor neto realizable se acerca al costo del saldo.</p></div>
+</div>
+
+<div class="ejercicio">
+<h4>Ejercicio 4. Utilidad y efectivo</h4>
+<p class="tiempo">Tiempo orientativo: 10 minutos · Trabajo individual</p>
+<p>En esta actividad distinguirás la utilidad bruta del efectivo disponible y justificarás la diferencia. Supongamos que en septiembre Costa Verde vendió camisetas por $4.440,00, de los cuales cobró $2.000,00 en efectivo y el resto quedó a crédito. Compró mercadería por $3.400,00 a crédito, y no pagó ninguna de esas compras durante el mes. El costo de ventas es $2.870,00. Calcula la utilidad bruta y el efectivo recibido por ventas. Explica por qué las dos cifras no coinciden.</p>
+<p class="ayuda">Separa el momento en que se reconoce la venta del momento del cobro, y la compra del momento del pago.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Utilidad bruta.</strong> $4.440,00 − $2.870,00 = $1.570,00.</p>
+<p><strong>Efectivo recibido por ventas.</strong> $2.000,00. El resto, $2.440,00, quedó por cobrar.</p>
+<p><strong>Diferencia.</strong> La utilidad y el efectivo no coinciden porque la venta se reconoce cuando ocurre y el cobro puede llegar después. Además, las compras no se pagaron durante el mes: de los $3.400,00 comprados no se pagó nada.</p>
+<p><strong>Comprobación.</strong> La cifra de efectivo no sale del kárdex. Tampoco puede deducirse de la utilidad sin conocer los cobros y los pagos.</p>
+<p><strong>Interpretación financiera.</strong> Una empresa puede tener utilidad positiva y poco efectivo. Por eso las decisiones de pagar gastos o retirar dinero deben mirar el efectivo disponible, no solo la utilidad.</p>
+<p><strong>Error frecuente:</strong> pensar que la utilidad bruta es dinero disponible. Ese error lleva a decidir gastos o retiros con dinero que todavía no ha entrado a la caja.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>Utilidad, cobro y pago son tres momentos distintos. El kárdex mide el costo de lo vendido; no mide el dinero disponible.</p></div>
+</div>
+
+<div class="ejercicio">
+<h4>Ejercicio 5. Límites de un kárdex correcto</h4>
+<p class="tiempo">Tiempo orientativo: 10 minutos · Trabajo individual</p>
+<p>En esta actividad identificarás qué puede concluirse de un kárdex y qué error no detecta. Supongamos que el kárdex FIFO de Costa Verde está bien sumado y sus saldos en unidades coinciden con el recuento físico, pero una compra de 100 unidades fue registrada a $12,00 cuando la factura dice $10,00. Decide qué puede concluirse del kárdex, qué no puede concluirse y qué documento permitiría detectar el error.</p>
+<p class="ayuda">Piensa en qué comprueba el recuento y en qué no comprueba. El costo unitario proviene de un documento distinto de la cantidad.</p>
+<details class="solucion"><summary>Ver solución razonada</summary>
+<p><strong>Lo que puede concluirse.</strong> Las unidades del kárdex coinciden con el recuento. Eso reduce la probabilidad de faltantes o de salidas no registradas.</p>
+<p><strong>Lo que no puede concluirse.</strong> El costo del saldo y el costo de ventas pueden estar mal. Un error en el precio de compra no cambia las unidades, así que el recuento no lo detecta.</p>
+<p><strong>Efecto del error.</strong> Si la compra de 100 unidades está valorada a $12,00 en lugar de $10,00, el saldo queda sobrevalorado en $200,00. Ese importe pasa al costo de ventas cuando la capa se consume, y al balance si la capa sigue en bodega. El importe exacto depende de cuántas unidades de esa capa se vendieron.</p>
+<p><strong>Documento que lo detecta.</strong> La factura de compra, comparada con la línea correspondiente del kárdex.</p>
+<p><strong>Error frecuente:</strong> confiar en el kárdex porque cuadra en unidades. Un registro correcto en cantidades puede tener costos mal asignados.</p>
+</details>
+<div class="concepto"><h4>Cómo entender este ejercicio</h4><p>Una coincidencia de unidades prueba la cantidad, no el valor. El costo se verifica con la factura y su precio unitario.</p></div>
+</div>
+
+<h3>6. Cierre de la semana 9 y enlace con la semana 10</h3>
+<p>Volvamos a la gerente de Costa Verde. Con el kárdex FIFO sabe que la utilidad bruta de septiembre es $1.570,00, que el costo de ventas es $2.870,00 y que el saldo final de camisetas básicas tiene un costo de $1.530,00 por 130 unidades. Al aplicar la regla de la cifra menor, con el valor neto realizable de su estimación, el balance debe presentar $1.300,00: una pérdida de $230,00 que no puede ocultarse en el costo. Ese es el resultado que la NIC 2 pide cuando el costo supera al valor neto realizable.</p>
+<p>Lo que aprendiste en esta semana tiene tres partes que se sostienen mutuamente. La regla de la cifra menor (sesión 01) define qué cifra corresponde al balance. El sistema de registro (sesión 02) determina cómo se conoce el costo de ventas y el saldo durante el período. El kárdex FIFO (sesión 03) asigna el costo a cada salida y produce el saldo que luego se compara con el valor neto realizable. Si una de las tres falla, las otras no bastan: un kárdex bien sumado no protege de un costo mal asignado, y una regla bien aplicada no sirve si el saldo es incorrecto.</p>
+<p>La semana 10 cambiará el método de asignación a promedio ponderado y llevará el registro de compras, devoluciones y costo de ventas en el sistema permanente. Después, los ajustes de la unidad 3 usarán los saldos que hoy aprendiste a medir.</p>
+<p>Para revisar por dificultad: si no sabes qué capa consume una salida, relee la sección 2 y el ejercicio 1; si el kárdex no cuadra, revisa la tabla 4 y el ejercicio 2; si confundes la utilidad con el efectivo, relee la sección 6 con el cálculo 6 y el ejercicio 4. Para cualquier término, consulta el Glosario de la semana.</p>
+</section>
+
+
+<section class="pestana" id="eval3" data-panel="eval3" aria-labelledby="t-eval3">
+<h2 id="t-eval3">Evaluación de la sesión 03 · FIFO, kárdex y regla del menor</h2>
+<p class="meta">Semana 9 · Unidad 3 · 15 preguntas de opción múltiple</p>
+<div class="quiz" data-eval="3"></div>
+</section>
+
+<section class="pestana" id="glosario" data-panel="glosario" aria-labelledby="t-glosario">
+<h2 id="t-glosario">Glosario de la semana</h2>
+<p class="meta">Semana 9 · Términos de la unidad 3, con sus formas equivalentes y su definición</p>
+<p>Este glosario reúne los términos de las tres sesiones. Cada entrada presenta el término con las formas con que aparece en otros libros, países o programas contables, una explicación en palabras cotidianas, la definición técnica y la fuente de verificación. Úsalo cuando un término te resulte confuso; no reemplaza la explicación de cada sesión.</p>
+<article class="concepto">
+<h3>Costo del inventario</h3>
+<p><strong>Formas equivalentes:</strong> Costo de adquisición (cuando la mercadería se compra).</p>
+<p><strong>En palabras cotidianas:</strong> Lo que la empresa pagó por la mercadería, más lo necesario para dejarla lista para vender. Si compraste una camiseta en $10,00 y no le pusiste nada más, su costo es $10,00.</p>
+<p><strong>Definición técnica:</strong> Suma de los costos necesarios para dejar el inventario en la condición y el lugar en que puede venderse (NIC 2, párrafo 10).</p>
+<p><strong>Fuente:</strong> NIC 2, párrafo 10 (versión 2026).</p>
+<p><strong>No confundir con:</strong> Valor neto realizable: no es el costo; se compara con él al cierre.</p>
+</article>
+<article class="concepto">
+<h3>Valor neto realizable</h3>
+<p><strong>Formas equivalentes:</strong> Valor realizable neto; Valor de realización neto.</p>
+<p><strong>En palabras cotidianas:</strong> Lo que la empresa espera recibir al vender la mercadería, descontando lo que le costará terminarla y venderla. Si esperas vender una camiseta en $12,00 y gastarás $1,00 en empacarla y venderla, su valor neto realizable es $11,00.</p>
+<p><strong>Definición técnica:</strong> Precio de venta estimado en el curso normal de la operación, menos los costos estimados para terminar el bien y los necesarios para venderlo (NIC 2, párrafo 6).</p>
+<p><strong>Fuente:</strong> NIC 2, párrafo 6 (versión 2026).</p>
+<p><strong>No confundir con:</strong> Valor razonable: se basa en el mercado, no en la estimación propia de la empresa.</p>
+</article>
+<article class="concepto">
+<h3>Valor razonable</h3>
+<p><strong>Formas equivalentes:</strong> Fair value (término en inglés usado en textos internacionales).</p>
+<p><strong>En palabras cotidianas:</strong> El precio al que un comprador independiente pagaría el bien en el mercado en la fecha de la medición.</p>
+<p><strong>Definición técnica:</strong> Precio que se recibiría por vender un activo en una transacción ordenada entre participantes del mercado a la fecha de medición (NIIF 13, párrafo 9).</p>
+<p><strong>Fuente:</strong> NIIF 13, párrafo 9 (versión 2026).</p>
+<p><strong>No confundir con:</strong> Valor neto realizable: una medida propia de la empresa; no se confunde con el valor razonable (NIIF 13, párrafo 7 c).</p>
+</article>
+<article class="concepto">
+<h3>Regla de la cifra menor</h3>
+<p><strong>Formas equivalentes:</strong> Regla del menor entre costo y valor neto realizable; Medición al menor costo o valor neto realizable.</p>
+<p><strong>En palabras cotidianas:</strong> Si la mercadería vale menos de lo que costó, el balance muestra el valor menor. Si vale más, el balance muestra el costo, porque la ganancia todavía no se ha realizado con la venta.</p>
+<p><strong>Definición técnica:</strong> Los inventarios se miden por el menor entre el costo y el valor neto realizable (NIC 2, párrafo 9).</p>
+<p><strong>Fuente:</strong> NIC 2, párrafo 9 (versión 2026).</p>
+<p><strong>No confundir con:</strong> Pérdida de valor de inventario: la diferencia que surge cuando el valor neto realizable es menor.</p>
+</article>
+<article class="concepto">
+<h3>Medición elemento por elemento</h3>
+<p><strong>Formas equivalentes:</strong> Comparación por producto o por línea de inventario.</p>
+<p><strong>En palabras cotidianas:</strong> Comparar cada producto con su propio costo, sin sumar primero todos los productos. Si una línea pierde valor y otra gana, la pérdida no se cubre con la ganancia.</p>
+<p><strong>Definición técnica:</strong> Aplicación de la regla de la cifra menor a cada elemento o a grupos similares o relacionados (NIC 2, párrafo 21).</p>
+<p><strong>Fuente:</strong> NIC 2, párrafo 21 (verificado parcialmente; ver la Bitácora).</p>
+<p><strong>No confundir con:</strong> Comparación por total: puede ocultar pérdidas de líneas concretas.</p>
+</article>
+<article class="concepto">
+<h3>Pérdida de valor de inventario</h3>
+<p><strong>Formas equivalentes:</strong> Deterioro del inventario (uso frecuente en otros textos); Desvalorización del inventario.</p>
+<p><strong>En palabras cotidianas:</strong> Lo que se resta del costo cuando la mercadería ya no puede recuperarse por ese monto. Si el costo es $2.000,00 y el valor neto realizable es $1.500,00, la pérdida es $500,00.</p>
+<p><strong>Definición técnica:</strong> Diferencia entre el costo y el valor neto realizable, cuando el segundo es menor.</p>
+<p><strong>Fuente:</strong> Contenido didáctico derivado de la NIC 2, párrafo 9.</p>
+<p><strong>No confundir con:</strong> Costo de ventas: costo de lo que sí se vendió; la pérdida de valor corresponde a lo que todavía no se vendió.</p>
+</article>
+<article class="concepto">
+<h3>Sistema periódico</h3>
+<p><strong>Formas equivalentes:</strong> Inventario periódico; Sistema de inventario periódico.</p>
+<p><strong>En palabras cotidianas:</strong> La cuenta de la bodega se hace solo al cierre: se cuenta lo que queda y el resto se deduce de lo que había disponible para vender.</p>
+<p><strong>Definición técnica:</strong> Registro en el que el costo de ventas se determina al cierre del período por diferencia entre lo disponible para vender y el inventario final contado.</p>
+<p><strong>Fuente:</strong> Contenido didáctico consistente con la NIC 2; no es una cita normativa.</p>
+<p><strong>No confundir con:</strong> Sistema permanente: actualiza el saldo con cada movimiento.</p>
+</article>
+<article class="concepto">
+<h3>Sistema permanente</h3>
+<p><strong>Formas equivalentes:</strong> Inventario perpetuo (término usado en textos en inglés: perpetual).</p>
+<p><strong>En palabras cotidianas:</strong> Cada compra y cada venta cambian el saldo de la bodega en el mismo momento. En cualquier día puedes saber cuánto hay y cuánto costó.</p>
+<p><strong>Definición técnica:</strong> Registro continuo en el que cada entrada y cada salida actualizan el inventario y el costo de ventas.</p>
+<p><strong>Fuente:</strong> Contenido didáctico consistente con la NIC 2; no es una cita normativa.</p>
+<p><strong>No confundir con:</strong> Kárdex: el registro que sostiene el sistema permanente.</p>
+</article>
+<article class="concepto">
+<h3>Recuento físico</h3>
+<p><strong>Formas equivalentes:</strong> Toma física de inventario; Conteo de inventario.</p>
+<p><strong>En palabras cotidianas:</strong> Contar, con los ojos y con las manos, lo que hay en la bodega en una fecha determinada.</p>
+<p><strong>Definición técnica:</strong> Verificación física de las unidades existentes en una fecha, que se compara con el saldo del registro.</p>
+<p><strong>Fuente:</strong> Contenido didáctico.</p>
+<p><strong>No confundir con:</strong> Kárdex: el saldo registrado. Comparar ambos muestra diferencias.</p>
+</article>
+<article class="concepto">
+<h3>Costo de ventas</h3>
+<p><strong>Formas equivalentes:</strong> Costo de los productos vendidos; Costo de la mercadería vendida.</p>
+<p><strong>En palabras cotidianas:</strong> Lo que costaron las camisetas que sí salieron de la bodega y se entregaron al cliente en el período.</p>
+<p><strong>Definición técnica:</strong> Costo de los inventarios vendidos en el período. En el sistema periódico se calcula por diferencia; en el permanente se acumula venta por venta.</p>
+<p><strong>Fuente:</strong> Contenido didáctico.</p>
+<p><strong>No confundir con:</strong> Compra: entrada de mercadería que todavía puede estar en bodega.</p>
+</article>
+<article class="concepto">
+<h3>Inventario inicial y final</h3>
+<p><strong>Formas equivalentes:</strong> Existencias iniciales y finales.</p>
+<p><strong>En palabras cotidianas:</strong> Lo que hay en la bodega al empezar el mes y lo que queda al terminar.</p>
+<p><strong>Definición técnica:</strong> Saldos del inventario al inicio y al cierre del período.</p>
+<p><strong>Fuente:</strong> Contenido didáctico.</p>
+<p><strong>No confundir con:</strong> Compra del período: no es lo mismo que el inventario inicial.</p>
+</article>
+<article class="concepto">
+<h3>FIFO (PEPS)</h3>
+<p><strong>Formas equivalentes:</strong> PEPS (primeras entradas, primeras salidas); First in, first out.</p>
+<p><strong>En palabras cotidianas:</strong> Para saber cuánto costó lo que sale de la bodega, se toma primero el costo de lo que entró primero. Imagina una fila: quien llegó primero es atendido primero.</p>
+<p><strong>Definición técnica:</strong> Método de asignación de costos que consume primero las compras más antiguas al calcular el costo de las salidas (NIC 2, párrafo 25).</p>
+<p><strong>Fuente:</strong> NIC 2, párrafo 25 (verificado parcialmente; ver la Bitácora). La precisión de que no exige orden físico es didáctica.</p>
+<p><strong>No confundir con:</strong> Promedio ponderado: otro método; se estudia en la semana 10.</p>
+</article>
+<article class="concepto">
+<h3>Capa de costo</h3>
+<p><strong>Formas equivalentes:</strong> Lote de costo; Tramo de costo.</p>
+<p><strong>En palabras cotidianas:</strong> Un grupo de unidades compradas al mismo precio. Si compraste 100 camisetas a $10,00 y después 200 a $11,00, tienes dos capas.</p>
+<p><strong>Definición técnica:</strong> Conjunto de unidades agrupadas por costo unitario y fecha de compra, que se consumen en orden en el método FIFO.</p>
+<p><strong>Fuente:</strong> Contenido didáctico consistente con NIC 2, párrafo 25.</p>
+<p><strong>No confundir con:</strong> Saldo del kárdex: la suma de las capas que quedan.</p>
+</article>
+<article class="concepto">
+<h3>Kárdex</h3>
+<p><strong>Formas equivalentes:</strong> Tarjeta de existencias; Ficha de inventario; Registro de inventario.</p>
+<p><strong>En palabras cotidianas:</strong> Una hoja donde anotas cada entrada y cada salida de la bodega, con su cantidad, su costo y el saldo que queda.</p>
+<p><strong>Definición técnica:</strong> Registro de entradas, salidas y saldos de un inventario en unidades y en valores, movimiento a movimiento.</p>
+<p><strong>Fuente:</strong> Contenido didáctico.</p>
+<p><strong>No confundir con:</strong> Recuento físico: sirve para comprobar el saldo del kárdex.</p>
+</article>
+<article class="concepto">
+<h3>Utilidad bruta</h3>
+<p><strong>Formas equivalentes:</strong> Margen bruto (uso frecuente en otros textos).</p>
+<p><strong>En palabras cotidianas:</strong> Lo que queda de las ventas después de restar lo que costó la mercadería vendida, antes de pagar los gastos del negocio.</p>
+<p><strong>Definición técnica:</strong> Ventas del período menos costo de ventas, antes de gastos de operación.</p>
+<p><strong>Fuente:</strong> Contenido didáctico.</p>
+<p><strong>No confundir con:</strong> Efectivo disponible: dinero que la empresa tiene en caja o banco; no es lo mismo que la utilidad.</p>
+</article>
+<article class="concepto">
+<h3>Efectivo disponible</h3>
+<p><strong>Formas equivalentes:</strong> Caja y bancos (nombre de cuenta frecuente en Ecuador).</p>
+<p><strong>En palabras cotidianas:</strong> El dinero que la empresa tiene en su caja o en el banco en este momento.</p>
+<p><strong>Definición técnica:</strong> Saldo de efectivo en caja y bancos a una fecha.</p>
+<p><strong>Fuente:</strong> Contenido didáctico.</p>
+<p><strong>No confundir con:</strong> Utilidad bruta: se reconoce cuando ocurre la venta, aunque el cobro llegue después.</p>
+</article>
+</section>
+
+<section class="pestana" id="reflexion" data-panel="reflexion">
+<h2>Reflexión</h2>
+<p class="meta">Semana 9 · Cuatro reflexiones sin respuesta correcta ni calificación</p>
+
+<h3>1. Lo que no se ve en el estante</h3>
+<p>Cuando compras un producto en una tienda, casi nunca piensas en cuánto vale lo que queda en la bodega. Piensas en el precio de la etiqueta. Sin embargo, una empresa que tiene mercadería guardada debe decidir cuánto dice que vale. Si lo dice por encima de lo que realmente podrá recuperar, el balance muestra una riqueza que no existe. Esa decisión afecta a quien presta dinero, a quien invierte y a quien trabaja en la empresa, aunque ninguno de ellos vea la bodega.</p>
+<p><strong>Pregunta de reflexión:</strong> ¿Qué responsabilidad tiene quien registra un inventario por encima de su valor recuperable, frente a quienes confían en el balance para decidir?</p>
+<details class="orientacion"><summary>Orientación</summary>
+<p>Una respuesta sólida distingue tres cosas: quién prepara la cifra, quién la usa y qué pasa si la cifra es falsa. Puede apoyarse en la regla de la cifra menor de la sesión 01, que pide no mostrar como activo lo que probablemente no se recuperará. No hay una única postura: algunos sostienen que la responsabilidad es sobre todo de la gerencia; otros, que también la comparten quienes revisan el balance. Lo que sí puede afirmarse es que una cifra inflada afecta decisiones de terceros, y que la contabilidad existe para que esas decisiones se tomen con información fiable.</p>
+</details>
+
+<h3>2. Un número que pesa más de lo que parece</h3>
+<p>En la vida cotidiana, una cifra mal anotada suele ser un descuido. En contabilidad, una misma cifra puede cambiar el resultado del año, el cálculo de la participación de los trabajadores en las utilidades o la decisión de un banco. Un error en el costo de una compra, por ejemplo, puede pasar del kárdex al costo de ventas y del costo de ventas al resultado, sin que nadie lo note si las unidades cuadran. Ese recorrido silencioso es lo que hace que la exactitud importe tanto.</p>
+<p><strong>Pregunta de reflexión:</strong> ¿Qué controles personales o de trabajo usas para comprobar que un número importante es correcto antes de confiar en él?</p>
+<details class="orientacion"><summary>Orientación</summary>
+<p>Puedes responder con ejemplos reales de tu vida o de tu trabajo: una factura que revisas contra el precio pagado, una suma que compruebas dos veces, un dato que pides confirmar a otra persona. El criterio para evaluar tu respuesta es si el control compara el número con una fuente independiente (un documento, un recuento, otra persona) o si solo repite la misma operación. Repetir un cálculo no es un control independiente.</p>
+</details>
+
+<h3>3. Cuando cuadrar no basta</h3>
+<p>Un cuaderno de gastos del hogar puede cuadrar al centavo y, aun así, estar mal, si se anotó una compra en la categoría equivocada o con un precio que no coincide con la factura. Lo mismo ocurre en la empresa: que las unidades coincidan con el recuento no prueba que el costo de cada unidad sea el correcto. Aceptar que el orden matemático no garantiza la verdad es una forma de madurez profesional, y también de humildad frente a las propias cuentas.</p>
+<p><strong>Pregunta de reflexión:</strong> ¿Qué tipo de error no detectaría una revisión que solo compara cantidades o solo suma totales?</p>
+<details class="orientacion"><summary>Orientación</summary>
+<p>Una revisión de cantidades no detecta un costo unitario equivocado; una revisión de totales no detecta una clasificación errónea que deja el total igual; una revisión de sumas no detecta una cuenta mal elegida. Una respuesta completa nombra al menos dos tipos de error y explica qué documento o qué comparación los revelaría. El criterio es que la respuesta conecte el tipo de error con el tipo de control que lo detecta.</p>
+</details>
+
+<h3>4. La prudencia que no es pesimismo</h3>
+<p>La regla del menor entre costo y valor neto realizable expresa una forma de prudencia: no mostrar como activo lo que probablemente no se recuperará. No es pesimismo, porque la misma regla impide subir el inventario cuando el precio sube. Vivir con prudencia en las decisiones económicas personales funciona de manera parecida: no contar como ingreso lo que aún no llegó y reconocer a tiempo las pérdidas.</p>
+<p><strong>Pregunta de reflexión:</strong> ¿En qué decisión tuya o de tu entorno has confundido una expectativa de ingreso con un ingreso que ya es seguro?</p>
+<details class="orientacion"><summary>Orientación</summary>
+<p>Busca una situación concreta: un pago que contabas recibir y no llegó, una venta a crédito que se trató como dinero en caja, una promesa de trabajo o de ingreso que todavía no se cumplía. El criterio es distinguir lo ya ocurrido y verificable de lo esperado. Ten en cuenta que la prudencia no significa desconfiar de todo: significa exigir una base antes de contar algo como seguro.</p>
+</details>
+</section>
+
+<section class="pestana" id="ia" data-panel="ia">
+<h2>Actividad con IA</h2>
+<p class="meta">Semana 9 · Actividad individual · Verificación de un procedimiento de medición de inventario</p>
+
+<h3>Trabajo inicial propio</h3>
+<p>Antes de usar cualquier herramienta de inteligencia artificial, resuelve por tu cuenta el siguiente caso. Supongamos que una comercializadora tiene al cierre de octubre tres líneas de inventario. La línea A tiene 60 unidades con costo de $8,00 cada una, precio de venta estimado de $9,00 y costo estimado para vender de $0,50 por unidad. La línea B tiene 40 unidades con costo de $15,00, precio de venta estimado de $14,00 y costo estimado para vender de $1,00 por unidad. La línea C tiene 100 unidades con costo de $3,00, precio de venta estimado de $5,00 y costo estimado para vender de $0,80 por unidad. Calcula el valor que debe presentar el balance para cada línea y para el total, aplicando la regla de la sesión 01. Escribe también la pérdida total.</p>
+
+<h3>Prompt exacto</h3>
+<p>Copia el siguiente texto sin modificarlo en la herramienta de inteligencia artificial que uses: «Actúa como docente de Contabilidad General de nivel introductorio. Te entrego un caso de inventario al cierre de octubre con tres líneas: línea A, 60 unidades, costo $8,00, precio estimado $9,00, costo de venta estimado $0,50 por unidad; línea B, 40 unidades, costo $15,00, precio estimado $14,00, costo de venta estimado $1,00 por unidad; línea C, 100 unidades, costo $3,00, precio estimado $5,00, costo de venta estimado $0,80 por unidad. Aplica la NIC 2 y calcula, línea por línea, el valor del inventario al menor entre costo y valor neto realizable. Muestra cada cálculo, el total del balance, el costo total y la pérdida total. No compares el total de todas las líneas como criterio de medición. Al final, indica qué supuesto has hecho y qué información falta.»</p>
+
+<h3>Contraste con el material</h3>
+<p>Compara la respuesta de la herramienta con tu trabajo inicial. Revisa tres aspectos: si el valor neto realizable se calculó restando los costos de venta del precio por unidad antes de multiplicar; si la comparación se hizo por línea y no por el total; y si la respuesta explica qué supuesto usa. Anota en tu cuaderno cada diferencia, aunque sea de un centavo, y busca su causa.</p>
+
+<h3>Verificación de al menos una afirmación</h3>
+<p>Verifica al menos una de las siguientes afirmaciones de la respuesta: el valor neto realizable de una línea, el valor que presenta el balance o la pérdida total. Para verificarla, recalcula el procedimiento desde los datos del caso, sin usar la respuesta de la herramienta como fuente. Si la verificación requiere una norma, consulta el texto de la NIC 2 en la bibliografía de esta semana.</p>
+
+<h3>Justificación de lo aceptado, corregido o rechazado</h3>
+<p>Explica en un párrafo breve qué aceptaste, qué corregiste y qué rechazaste de la respuesta de la herramienta, y por qué. Una respuesta puede ser correcta en cifras y, aun así, incompleta si no explica el supuesto o si compara el total en lugar de cada línea. Justifica cada decisión con el material de la sesión y no con la autoridad de la herramienta.</p>
+
+<h3>Lista de autoevaluación</h3>
+<ul>
+<li>Calculé el valor neto realizable de cada línea restando los costos de venta del precio por unidad.</li>
+<li>Comparé costo y valor neto realizable de cada línea por separado.</li>
+<li>Identifiqué la línea con pérdida de valor y su importe.</li>
+<li>Verifiqué al menos una cifra recalculándola desde los datos del caso.</li>
+<li>Identifiqué el supuesto usado por la herramienta y qué información falta para medir mejor el inventario.</li>
+<li>Justifiqué por escrito cada cosa que acepté, corregí o rechacé.</li>
+</ul>
+</section>
+
+<section class="pestana" id="biblio" data-panel="biblio">
+<h2>Bibliografía</h2>
+<p class="meta">Referencias en APA 7, en orden alfabético</p>
+<ul class="referencias">
+<li>IFRS Foundation. (2026). <em>IAS 2 Inventories</em> [Norma técnica]. https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ias2.html</li>
+<li>IFRS Foundation. (2026). <em>IFRS 13 Fair Value Measurement</em> [Norma técnica]. https://www.ifrs.org/content/dam/ifrs/publications/html-standards/english/2026/issued/ifrs13.html</li>
+</ul>
+<p>Las dos referencias corresponden a la norma en su versión de 2026 publicada por la IFRS Foundation. Los párrafos de la NIC 2 que se usan en esta semana son el 6, el 7, el 9, el 10, el 11, el 25, el 28 y el 29. El párrafo 9 de la NIC 2 y la definición de valor razonable de la NIIF 13 se usan en la sesión 01.</p>
+<p>Se recomienda verificar cada referencia en Google Scholar (scholar.google.com) o en el repositorio institucional antes de citar en trabajos académicos.</p>
+</section>
+</main>
+
+<footer>
+  <p>Universidad de Guayaquil · Facultad de Ciencias Administrativas · Paralelo NIN-SVE-1-19 · Docente: Gabriel Francisco García Gutiérrez.</p>
+  <p>Las empresas Confecciones Montubia S. A., Comercializadora Costa Verde Cía. Ltda., Servicios Logísticos Andes Global S. A. y Asesores Litoral Cía. Ltda. son ficticias. Sus cifras y hechos son supuestos didácticos.</p>
+  <p>Las puntuaciones de las evaluaciones de práctica no son notas oficiales del examen parcial.</p>
+</footer>
+
+<script>
+/* ==========================================================
+   1. Datos de evaluación (generados desde ej_semana.json)
+   ========================================================== */
+const EVALUACIONES = [{"sesion": 1, "titulo": "Evaluación de la sesión 01 · Medir el inventario", "items": [{"tipo": "Teórica", "pregunta": "¿Qué medida de la NIC 2 depende de la estimación de precio de venta y de costos de venta que hace la propia empresa?", "opciones": ["El valor neto realizable, porque es específico de la entidad y de su operación ordinaria.", "El valor razonable, porque se apoya en los precios del mercado.", "El costo, porque se fija en la fecha de la compra.", "El precio de lista del proveedor, porque es un dato externo."], "correcta": 0, "retro": ["CORRECTO. El valor neto realizable depende de lo que la empresa espera obtener en su operación. Revisa la sección 1 de esta sesión.", "Incorrecto. El valor razonable se apoya en los participantes del mercado, no en la expectativa de la empresa.", "Incorrecto. El costo es una cifra histórica. No cambia con la estimación de venta.", "Incorrecto. El precio de lista no es la medida de la empresa en su operación. Hay que restar los costos de venta."], "general": "El valor neto realizable es una medida propia de la entidad; el valor razonable es una medida de mercado."}, {"tipo": "Análisis", "pregunta": "Una empresa tiene dos productos. El primero cuesta $1.000,00 dólares y su valor neto realizable es $1.300,00. El segundo cuesta $800,00 dólares y su valor neto realizable es $600,00. ¿Qué cifra presenta el balance para ambos, aplicando la regla línea por línea?", "opciones": ["$1.800,00 dólares, que es el costo total.", "$1.600,00 dólares.", "$1.900,00 dólares, que es el valor neto realizable total.", "$2.100,00 dólares, mezclando costo y valor neto realizable."], "correcta": 1, "retro": ["Incorrecto. El costo total no es la cifra del balance cuando el valor neto realizable de un producto es menor que su costo.", "CORRECTO. El primero se presenta por $1.000,00 (menor) y el segundo por $600,00 (menor). La suma es $1.600,00.", "Incorrecto. El valor neto realizable total compara cifras de productos distintos. La regla exige la menor cifra de cada uno.", "Incorrecto. Esa suma mezcla medidas distintas. Cada producto se presenta por la menor de sus dos medidas."], "general": "La regla se aplica elemento por elemento y luego se suman los importes presentados."}, {"tipo": "Teórica", "pregunta": "¿Qué medida se define como el precio que se recibiría por vender un activo en una transacción ordenada entre participantes del mercado?", "opciones": ["El valor neto realizable.", "El costo histórico.", "El valor razonable.", "El valor en libros de la empresa."], "correcta": 2, "retro": ["Incorrecto. El valor neto realizable es la medida propia de la empresa, no la de los participantes del mercado.", "Incorrecto. El costo histórico es lo pagado por el bien y no cambia con el mercado.", "CORRECTO. El valor razonable se define por transacciones entre participantes del mercado a la fecha de medición.", "Incorrecto. El valor en libros no es una definición de la NIC 2 ni de la NIIF 13."], "general": "El valor razonable y el valor neto realizable parecen parecidos, pero se construyen de manera distinta."}, {"tipo": "Análisis", "pregunta": "Costa Verde tiene camisetas básicas con costo total de $2.000,00 dólares, camisetas deportivas con costo de $1.680,00 y gorras con costo de $480,00. Sus valores netos realizables son $2.340,00, $1.500,00 y $640,00, respectivamente. ¿Qué cifra presenta el balance según la regla línea por línea?", "opciones": ["$4.160,00 dólares, que es el costo total.", "$4.480,00 dólares, que es el valor neto realizable total.", "$3.940,00 dólares.", "$3.980,00 dólares."], "correcta": 3, "retro": ["Incorrecto. El costo total oculta la pérdida de las deportivas. La regla no compara solo los totales.", "Incorrecto. El valor neto realizable total compara cifras que no son comparables por producto.", "Incorrecto. Esa cifra no resulta de aplicar la regla a cada línea. Revisa el ejercicio 4 de esta sesión.", "CORRECTO. Básicas $2.000,00; deportivas $1.500,00 (la menor de cada línea); gorras $480,00. La suma es $3.980,00."], "general": "Comparar por total puede ocultar una pérdida de una línea que la regla sí obliga a reconocer."}, {"tipo": "Análisis", "pregunta": "Un producto tiene precio de venta estimado de $15,00 dólares por unidad, costos de venta de $2,00 dólares por unidad y costo unitario de $12,00 dólares. ¿Qué valor unitario presenta el balance?", "opciones": ["$12,00 dólares, porque el valor neto realizable de $13,00 es mayor que el costo.", "$13,00 dólares, que es el valor neto realizable.", "$15,00 dólares, que es el precio de venta.", "$1,00 dólar, que es el margen esperado."], "correcta": 0, "retro": ["CORRECTO. El valor neto realizable es $15,00 menos $2,00, es decir, $13,00. Como supera el costo, el balance presenta el costo: $12,00.", "Incorrecto. El valor neto realizable no se presenta si supera el costo. Se presenta el costo.", "Incorrecto. El precio de venta no es la medida del inventario. Hay que restar los costos de venta.", "Incorrecto. El margen no es el valor del balance. Es una diferencia que se reconoce al vender."], "general": "El inventario nunca se presenta por encima de su costo, aunque el valor neto realizable sea mayor."}, {"tipo": "Teórica", "pregunta": "¿Por qué no basta con usar el precio de un mercado cualquiera como valor del inventario de una empresa?", "opciones": ["Porque los precios de mercado nunca se publican.", "Porque el valor neto realizable depende del precio que la empresa espera obtener y de los costos que ella estima.", "Porque la NIC 2 prohíbe usar cualquier precio externo.", "Porque el inventario siempre se mide por el costo."], "correcta": 1, "retro": ["Incorrecto. Los precios de mercado sí existen y pueden ser referencia. El problema es otro.", "CORRECTO. La medición debe reflejar la operación de la empresa. Un precio externo puede servir de referencia, pero no reemplaza sus estimaciones.", "Incorrecto. La NIC 2 no prohíbe usar información externa. Exige reflejar el valor neto realizable de la entidad.", "Incorrecto. El costo no es siempre la cifra del balance. Se compara con el valor neto realizable."], "general": "El valor neto realizable es una medida de la entidad, aunque puede usar datos del mercado como punto de partida."}, {"tipo": "Análisis", "pregunta": "Una empresa tiene 50 gorras de otra marca con costo de $5,00 dólares cada una. No tiene documento que respalde un precio de venta estimado ni costos de venta. La gerencia afirma que valen unos $6,00 dólares. ¿Qué conclusión es defendible?", "opciones": ["El balance debe presentar $300,00 dólares, porque 50 por $6,00 es el valor.", "El balance debe presentar $250,00 dólares y no hay que revisar nada más.", "No puede medirse con seguridad el valor neto realizable; el balance requiere un precio documentado y los costos de venta.", "No hay inventario que medir, porque no existe documento de precio."], "correcta": 2, "retro": ["Incorrecto. La cifra de la gerencia no tiene respaldo y no incluye costos de venta. No puede presentarse como dato.", "Incorrecto. El costo de $250,00 es correcto como costo, pero no se puede afirmar que sea la cifra del balance sin revisar el valor neto realizable.", "CORRECTO. La conclusión separa lo que se sabe (costo y cantidad) de lo que no se puede afirmar (el valor neto realizable sin soporte).", "Incorrecto. El inventario existe y tiene costo. La falta de documento limita la medición, no la existencia del bien."], "general": "Cuando falta un dato, se declara la condición y el documento que permitiría resolverlo, sin completar con una cifra cómoda."}, {"tipo": "Teórica", "pregunta": "¿Los costos de venta forman parte del costo del inventario?", "opciones": ["Sí; siempre se suman al costo de compra.", "Sí; forman parte del costo solo si el inventario se vende con descuento.", "No; se registran como gasto del período en el momento de la compra.", "No; se restan del precio estimado al calcular el valor neto realizable."], "correcta": 3, "retro": ["Incorrecto. Los costos de venta no se suman al costo de compra. Revisa la sección 1 de esta sesión.", "Incorrecto. El descuento no altera la clasificación de los costos de venta en la medición.", "Incorrecto. No se registran en la compra. Se consideran en la estimación del valor neto realizable al cierre.", "CORRECTO. Los costos de venta no integran el costo del inventario. Reducen el valor neto realizable, que se compara con el costo."], "general": "El costo incluye lo necesario para dejar el inventario listo; los costos de venta se restan después."}, {"tipo": "Análisis", "pregunta": "Un lote de 200 camisetas tiene costo de $10,00 dólares por unidad. El precio de venta estimado es $12,50 dólares y el costo estimado de venta es $0,80 dólares por unidad. ¿Qué valor presenta el balance del lote?", "opciones": ["$2.000,00 dólares.", "$2.500,00 dólares, que es el precio por la cantidad.", "$2.340,00 dólares, que es el valor neto realizable.", "$340,00 dólares, que es la diferencia."], "correcta": 0, "retro": ["CORRECTO. El valor neto realizable es $2.340,00 y el costo es $2.000,00. La cifra menor es el costo: $2.000,00.", "Incorrecto. El precio de venta no es la medida del inventario, y el costo de venta no se omite.", "Incorrecto. El valor neto realizable es mayor que el costo; el balance no lo presenta.", "Incorrecto. La diferencia no es el valor del inventario. Es la ganancia esperada, que se reconoce al vender."], "general": "Con un valor neto realizable mayor que el costo, el balance presenta el costo."}, {"tipo": "Análisis", "pregunta": "Un producto tiene $480,00 dólares de costo total. Su precio estimado baja a $6,50 dólares por unidad, con 80 unidades y costo estimado de venta de $1,00 dólar por unidad. ¿Cuál es la pérdida de valor?", "opciones": ["$0,00 dólares, porque el precio supera el costo unitario.", "$40,00 dólares.", "$520,00 dólares, que es el precio por la cantidad.", "$480,00 dólares, que es el costo total."], "correcta": 1, "retro": ["Incorrecto. Olvidar el costo de venta lleva a una conclusión falsa. Recalcula con $5,50 por unidad.", "CORRECTO. El valor neto realizable es $5,50 por 80, es decir, $440,00. La pérdida es $480,00 menos $440,00, o sea $40,00.", "Incorrecto. El precio sin costos de venta no es el valor neto realizable.", "Incorrecto. El costo total no es la pérdida; es el importe que se compara."], "general": "Al bajar el precio estimado, el costo de venta debe restarse antes de comparar con el costo."}, {"tipo": "Teórica", "pregunta": "¿Por qué no es aceptable agrupar todo el inventario de productos terminados para aplicar la regla del menor?", "opciones": ["Porque la NIC 2 prohíbe cualquier agrupación de inventarios.", "Porque el inventario de productos terminados nunca tiene pérdida.", "Porque la agrupación amplia puede ocultar pérdidas de unas líneas frente a ganancias de otras.", "Porque la agrupación exige un valor razonable y no un valor neto realizable."], "correcta": 2, "retro": ["Incorrecto. La NIC 2 admite agrupar elementos similares o relacionados en ciertos casos. Lo que no admite es agrupar sin criterio.", "Incorrecto. Los productos terminados sí pueden tener pérdidas de valor.", "CORRECTO. La regla se aplica por elemento. Agrupar por categorías amplias permite que una ganancia compense una pérdida que sí debe reconocerse.", "Incorrecto. La agrupación no cambia el tipo de medida. Lo que cambia es que se oculta la pérdida."], "general": "Agrupar sin criterio puede ocultar pérdidas. La regla protege al balance de la compensación entre productos."}, {"tipo": "Análisis", "pregunta": "En el balance de Costa Verde al cierre de agosto, ¿en qué línea aparece una pérdida de valor?", "opciones": ["En las camisetas básicas, cuyo valor neto realizable es mayor que su costo.", "En las gorras, cuyo valor neto realizable es $640,00.", "En ninguna línea, porque el total no pierde valor.", "En las camisetas deportivas, cuyo valor neto realizable es menor que su costo."], "correcta": 3, "retro": ["Incorrecto. Las básicas tienen valor neto realizable mayor que el costo. No hay pérdida en esa línea.", "Incorrecto. Las gorras tienen valor neto realizable de $640,00, mayor que su costo de $480,00. No hay pérdida.", "Incorrecto. El total puede ocultar pérdidas de líneas concretas. La regla se aplica por línea.", "CORRECTO. Las deportivas tienen costo de $1.680,00 y valor neto realizable de $1.500,00: esa es la pérdida de $180,00."], "general": "La pérdida se identifica comparando cada línea con su propio costo."}, {"tipo": "Teórica", "pregunta": "¿Qué diferencia de enfoque existe entre el valor razonable y el valor neto realizable en la NIC 2?", "opciones": ["El valor razonable es una medida de mercado; el valor neto realizable es específico de la entidad y no es un valor razonable.", "Ambos son medidas idénticas, solo cambia el nombre.", "El valor neto realizable es una medida de mercado, y el valor razonable es propio de la empresa.", "Ninguno de los dos se usa en la NIC 2."], "correcta": 0, "retro": ["CORRECTO. Esa diferencia es la que la norma destaca: el valor neto realizable puede no coincidir con el valor razonable.", "Incorrecto. Las dos medidas tienen fundamentos distintos. Igualarlas es un error de concepto.", "Incorrecto. Los roles están invertidos. El valor razonable se apoya en el mercado.", "Incorrecto. La NIC 2 usa el valor neto realizable para medir el inventario."], "general": "El valor neto realizable no es el valor razonable. Cada medida responde a una pregunta distinta."}, {"tipo": "Análisis", "pregunta": "Un lote de 100 camisetas tiene costo de $1.080,00 dólares. El precio de venta estimado es $9,00 dólares por camiseta y el costo estimado de venta es $0,50 dólares por unidad. ¿Qué valor presenta el balance?", "opciones": ["$900,00 dólares, sin restar los costos de venta.", "$850,00 dólares.", "$1.080,00 dólares, porque el costo siempre se presenta.", "$230,00 dólares, que es la diferencia."], "correcta": 1, "retro": ["Incorrecto. Comparar sin restar los costos de venta sobrestima el valor del inventario.", "CORRECTO. El valor neto realizable es ($9,00 menos $0,50) por 100, es decir, $850,00. Es menor que el costo, y el balance presenta esa cifra.", "Incorrecto. El costo no siempre se presenta. Si el valor neto realizable es menor, se presenta esa cifra.", "Incorrecto. La diferencia es la pérdida de valor, no el valor del inventario."], "general": "El balance presenta el menor entre costo y valor neto realizable, después de restar los costos de venta."}, {"tipo": "Teórica", "pregunta": "¿Qué dos cifras se comparan para presentar el inventario al cierre, según la NIC 2?", "opciones": ["El costo y el valor razonable de cada elemento; se presenta la mayor de las dos.", "El precio de venta y el precio de compra de cada elemento.", "El costo y el valor neto realizable de cada elemento; se presenta la menor de las dos.", "El valor en libros y el total de ventas del período."], "correcta": 2, "retro": ["Incorrecto. La NIC 2 no compara con el valor razonable ni presenta la mayor cifra.", "Incorrecto. Ni el precio de venta ni el precio de compra son las dos medidas de la regla. Falta restar los costos de venta.", "CORRECTO. La regla compara costo y valor neto realizable por elemento y presenta la cifra menor. Revisa la sección 2 de esta sesión.", "Incorrecto. El valor en libros y las ventas no son las medidas de la regla del menor."], "general": "La regla del menor compara el costo con el valor neto realizable, elemento por elemento."}]}, {"sesion": 2, "titulo": "Evaluación de la sesión 02 · Sistemas periódico y permanente", "items": [{"tipo": "Teórica", "pregunta": "¿Qué característica distingue al sistema permanente del sistema periódico?", "opciones": ["En el sistema permanente, cada compra y cada venta actualizan el inventario en el momento en que ocurren.", "En el sistema permanente, el inventario solo se conoce con un recuento al cierre.", "En el sistema permanente, el costo de ventas se obtiene por diferencia al final del período.", "En el sistema permanente, las compras se acumulan en una cuenta de compras."], "correcta": 0, "retro": ["CORRECTO. Esa es la característica del sistema permanente: el saldo se mantiene al día durante el período. Revisa la sección 1 de esta sesión.", "Incorrecto. Ese enunciado describe el sistema periódico, en el que el recuento se hace al cierre.", "Incorrecto. Obtener el costo de ventas por diferencia es propio del sistema periódico.", "Incorrecto. La acumulación de compras en una cuenta de compras es propia del sistema periódico."], "general": "La diferencia entre sistemas está en el momento en que se actualiza el inventario."}, {"tipo": "Análisis", "pregunta": "Una empresa tiene un inventario inicial de $2.500,00 dólares, compra mercadería por $6.800,00 dólares durante el mes y su recuento valorado al cierre da $2.100,00 dólares. Con el sistema periódico, ¿cuál es el costo de ventas del mes?", "opciones": ["$6.800,00 dólares, que es el total de compras.", "$7.200,00 dólares.", "$9.300,00 dólares, que es el total disponible para vender.", "$4.700,00 dólares, que es la compra menos el inventario final."], "correcta": 1, "retro": ["Incorrecto. Las compras no son el costo de ventas. Parte de lo comprado sigue en bodega.", "CORRECTO. Disponible para vender $9.300,00, menos el inventario final de $2.100,00, da un costo de ventas de $7.200,00.", "Incorrecto. El total disponible no es el costo de ventas. Falta descontar el inventario final.", "Incorrecto. Esa resta omite el inventario inicial, que también se vendió en parte."], "general": "En el sistema periódico, el costo de ventas es la diferencia entre lo disponible y lo que queda."}, {"tipo": "Teórica", "pregunta": "¿En qué momento conoce la empresa de sistema periódico su costo de ventas?", "opciones": ["En cada venta, leyendo el kárdex de la fecha.", "Al momento de cada compra, porque el costo se fija entonces.", "Al cierre del período, por diferencia entre lo disponible para vender y el inventario final.", "Nunca, porque el costo de ventas solo existe en el sistema permanente."], "correcta": 2, "retro": ["Incorrecto. En cada venta, leyendo el kárdex, se conoce el costo en el sistema permanente, no en el periódico.", "Incorrecto. La compra no fija el costo de ventas, porque parte de lo comprado sigue en bodega.", "CORRECTO. En el periódico el costo de ventas se calcula al cierre. Revisa la sección 3 de esta sesión.", "Incorrecto. El costo de ventas existe en ambos sistemas; lo que cambia es el momento en que se conoce."], "general": "El sistema periódico no conoce el costo de cada venta durante el mes."}, {"tipo": "Análisis", "pregunta": "En septiembre, el inventario inicial de camisetas básicas es $1.000,00 dólares, las compras suman $3.400,00 dólares y el inventario final valorado es $1.530,00 dólares. ¿Cuál es el costo de ventas por el sistema periódico?", "opciones": ["$3.400,00 dólares, que son las compras.", "$4.400,00 dólares, que es el disponible para vender.", "$1.530,00 dólares, que es el inventario final.", "$2.870,00 dólares."], "correcta": 3, "retro": ["Incorrecto. Las compras no son el costo de ventas del mes en el sistema periódico.", "Incorrecto. El disponible para vender incluye lo que queda en bodega. Falta descontar el inventario final.", "Incorrecto. El inventario final no es el costo de ventas. Es lo que queda en bodega.", "CORRECTO. Disponible $4.400,00 menos inventario final $1.530,00 da $2.870,00."], "general": "El costo de ventas periódico se obtiene con la fórmula de inventario inicial más compras menos inventario final."}, {"tipo": "Análisis", "pregunta": "En el caso de septiembre, el recuento da 120 camisetas en lugar de 130, valoradas en $1.420,00 dólares. Con el sistema periódico, ¿cuál es el costo de ventas?", "opciones": ["$2.980,00 dólares.", "$2.870,00 dólares, porque el costo de ventas no cambia.", "$3.400,00 dólares.", "$1.420,00 dólares."], "correcta": 0, "retro": ["CORRECTO. Disponible $4.400,00 menos inventario final $1.420,00 da $2.980,00. El faltante se incluye en el costo de ventas.", "Incorrecto. El costo de ventas sí cambia: el inventario final bajó, y en el periódico el costo de ventas sube.", "Incorrecto. Las compras no cambiaron y no son el costo de ventas.", "Incorrecto. El inventario final no es el costo de ventas."], "general": "Un inventario final menor eleva el costo de ventas en el sistema periódico."}, {"tipo": "Teórica", "pregunta": "¿Por qué un faltante de mercadería queda dentro del costo de ventas en el sistema periódico?", "opciones": ["Porque el sistema periódico registra cada faltante como ingreso.", "Porque el costo de ventas se obtiene por diferencia, y un inventario final menor hace subir esa diferencia.", "Porque el faltante reduce las compras del período.", "Porque el faltante se registra en el inventario inicial del mes siguiente."], "correcta": 1, "retro": ["Incorrecto. Un faltante no es un ingreso. Ese registro sería un error.", "CORRECTO. La fórmula del periódico produce ese efecto: el faltante no aparece como partida separada, se mezcla con el costo de ventas.", "Incorrecto. Las compras no cambian con el faltante. El efecto está en el inventario final.", "Incorrecto. El inventario inicial del mes siguiente recoge el saldo, pero no explica el efecto del mes."], "general": "En el periódico, un faltante puede confundirse con costo de ventas si no se investiga el recuento."}, {"tipo": "Análisis", "pregunta": "Una tienda de repuestos registra cada salida en una tarjeta de existencias y sabe su saldo en cualquier día. Una papelería cuenta sus productos una vez al mes y obtiene el costo de lo vendido por diferencia. ¿Qué sistema usa la tienda?", "opciones": ["El sistema periódico.", "Un sistema mixto sin nombre en la sesión.", "El sistema permanente.", "Ninguno, porque ambos usan el mismo registro."], "correcta": 2, "retro": ["Incorrecto. La papelería es la que usa el sistema periódico. La tienda, no.", "Incorrecto. En la sesión solo se estudian los dos sistemas; no hay un tercero.", "CORRECTO. La tienda actualiza el saldo con cada movimiento, y sabe su inventario en cualquier día. Eso es el sistema permanente.", "Incorrecto. Los dos sistemas registran de manera distinta: uno actualiza en cada movimiento y el otro al cierre."], "general": "La pregunta clave es el momento en que la empresa actualiza su saldo y conoce su costo de ventas."}, {"tipo": "Análisis", "pregunta": "Una concesionaria vende pocos vehículos de alto valor al mes y quiere conocer el costo de cada venta de inmediato. ¿Qué sistema le conviene según el criterio de la sesión?", "opciones": ["El sistema periódico, porque no necesita ningún registro durante el mes.", "Cualquiera de los dos, porque el costo de cada venta no cambia la decisión.", "Ninguno, porque los vehículos no son inventario.", "El sistema permanente, porque entrega el costo de cada venta en el momento de la operación."], "correcta": 3, "retro": ["Incorrecto. El periódico no permite conocer el costo de cada venta durante el mes. No responde a esta necesidad.", "Incorrecto. El criterio sí cambia la decisión: la necesidad de información define el sistema.", "Incorrecto. Los vehículos para la venta son inventario, porque la concesionaria los vende en su operación.", "CORRECTO. Con unidades de alto valor, conocer el costo de cada venta tiene un valor alto. El sistema permanente lo entrega en el momento."], "general": "El sistema se elige según el valor de la unidad y la información que la gerencia necesita durante el período."}, {"tipo": "Teórica", "pregunta": "¿Qué comprueba un recuento físico y qué no comprueba?", "opciones": ["Comprueba que las cantidades coinciden con el registro; no comprueba por sí solo el costo unitario de cada unidad.", "Comprueba el costo unitario y la clasificación de cada venta.", "Comprueba que todas las compras fueron pagadas.", "Comprueba la utilidad del período."], "correcta": 0, "retro": ["CORRECTO. El recuento compara cantidades. El costo exige revisar facturas y valoración. Revisa la sección 5 de esta sesión.", "Incorrecto. El recuento no verifica el costo unitario. Eso se revisa con los documentos de compra.", "Incorrecto. El pago de las compras es otro asunto y no lo prueba el recuento.", "Incorrecto. La utilidad se obtiene con ingresos y gastos, no con un recuento de cantidades."], "general": "Una coincidencia de cantidades no prueba que el costo de cada unidad sea correcto."}, {"tipo": "Análisis", "pregunta": "Al cierre de un mes, el recuento de una empresa que usa el sistema permanente coincide en unidades con el saldo del kárdex. El dueño afirma que el costo de ventas es correcto. ¿Qué conclusión es defendible?", "opciones": ["El costo de ventas es correcto, porque las unidades coinciden.", "Puede concluirse que no hay diferencia de cantidad; el costo de ventas requiere revisar los costos unitarios y los documentos de compra.", "El costo de ventas está mal, porque el recuento no coincide con la utilidad.", "No puede concluirse nada, porque el sistema permanente no usa recuentos."], "correcta": 1, "retro": ["Incorrecto. La coincidencia de unidades no prueba el costo. Puede haber costos mal asignados.", "CORRECTO. La conclusión separa lo que el recuento prueba (las cantidades) de lo que no prueba (el costo de cada unidad).", "Incorrecto. El recuento no se relaciona con la utilidad. No hay base para esa afirmación.", "Incorrecto. El sistema permanente sí usa recuentos para comparar con el saldo del kárdex."], "general": "Un recuento compara cantidades; el costo de ventas exige verificar el costo de cada unidad."}, {"tipo": "Teórica", "pregunta": "¿Cuál es la fórmula del costo de ventas en el sistema periódico?", "opciones": ["Compras del período, más inventario final, menos inventario inicial.", "Ventas del período, menos utilidad bruta, más inventario final.", "Inventario inicial más compras del período, menos inventario final.", "Inventario final más ventas, menos compras del período."], "correcta": 2, "retro": ["Incorrecto. Ese orden invierte el inventario inicial y el final. El resultado sería incorrecto.", "Incorrecto. Ese cálculo usa la utilidad, que es posterior al costo de ventas.", "CORRECTO. Esa es la fórmula por diferencia del sistema periódico. Lo disponible para vender menos lo que queda.", "Incorrecto. Esa suma no corresponde a ningún flujo de inventario de la sesión."], "general": "La fórmula periódica expresa que lo disponible para vender se reparte entre lo vendido y lo que queda."}, {"tipo": "Análisis", "pregunta": "En el sistema periódico, un inventario final de $1.530,00 dólares baja a $1.430,00 dólares por un faltante. Manteniendo el inventario inicial y las compras, ¿qué ocurre con el costo de ventas?", "opciones": ["Baja en $100,00 dólares.", "No cambia, porque el faltante no es una venta.", "Sube en $200,00 dólares.", "Sube en $100,00 dólares."], "correcta": 3, "retro": ["Incorrecto. Bajar el inventario final no reduce el costo de ventas; lo eleva.", "Incorrecto. El faltante se mezcla con el costo de ventas en el periódico. Sí cambia el costo.", "Incorrecto. La diferencia es de $100,00, no de $200,00.", "CORRECTO. Un inventario final menor hace que el costo de ventas por diferencia suba en la misma cantidad: $100,00 dólares."], "general": "En el periódico, cada dólar que baja el inventario final sube el costo de ventas."}, {"tipo": "Teórica", "pregunta": "¿Qué ventaja principal ofrece el sistema permanente frente al periódico?", "opciones": ["Permite conocer el saldo del inventario y el costo de ventas en cualquier fecha del período.", "Elimina la necesidad de cualquier recuento físico.", "Evita por completo los errores de costo unitario.", "Permite registrar las compras sin factura."], "correcta": 0, "retro": ["CORRECTO. Esa es la ventaja del permanente: la información está disponible durante el período. Revisa la sección 5 de esta sesión.", "Incorrecto. El permanente sí se contrasta con recuentos, para comparar el saldo del kárdex con lo que hay en bodega.", "Incorrecto. Ningún sistema elimina los errores de costo. El permanente permite detectar diferencias antes del cierre.", "Incorrecto. Las compras siempre requieren documento que las respalde."], "general": "El permanente no elimina los errores, pero permite detectarlos antes del cierre."}, {"tipo": "Análisis", "pregunta": "Costa Verde compró mercadería por $3.400,00 dólares a crédito en septiembre y no pagó ninguna compra durante el mes. ¿Qué cifra representa el costo de ventas, según el sistema periódico del caso?", "opciones": ["El costo de ventas es $3.400,00 dólares, porque son las compras.", "El costo de ventas es $2.870,00 dólares, no las compras de $3.400,00 dólares.", "El costo de ventas es $0,00 dólares, porque no hubo pagos.", "El costo de ventas es $4.400,00 dólares, el total disponible."], "correcta": 1, "retro": ["Incorrecto. Las compras no equivalen al costo de ventas, porque parte de lo comprado sigue en bodega.", "CORRECTO. Las compras no son el costo de ventas. Con el inventario inicial y final, el costo de ventas es $2.870,00.", "Incorrecto. El pago de las compras no determina el costo de ventas. El costo se obtiene por diferencia de inventario.", "Incorrecto. El disponible para vender no es el costo de ventas. Hay que descontar el inventario final."], "general": "Compra, pago y costo de ventas son tres conceptos distintos."}, {"tipo": "Teórica", "pregunta": "¿Por qué los sistemas periódico y permanente pueden dar el mismo costo de ventas y el mismo inventario final en el caso de septiembre?", "opciones": ["Porque el sistema periódico siempre iguala al permanente, con cualquier método.", "Porque el inventario final se calcula igual en los dos sistemas, sin importar el método.", "Porque ambos usan el mismo flujo de unidades y el mismo método de asignación de costos (FIFO).", "Porque en septiembre no hubo ventas, y por eso los dos dan la misma cifra."], "correcta": 2, "retro": ["Incorrecto. La igualdad no es general: con otros métodos, como el promedio ponderado, pueden diferir.", "Incorrecto. El inventario final depende del método de asignación de costos. No es igual con cualquier método.", "CORRECTO. Con el mismo método, la asignación de costos a las salidas y al saldo es la misma. Esa es la condición del caso.", "Incorrecto. En septiembre sí hubo ventas: 150 y 120 unidades."], "general": "La coincidencia de los dos sistemas depende del método de costos y no es una regla general."}]}, {"sesion": 3, "titulo": "Evaluación de la sesión 03 · FIFO, kárdex y regla del menor", "items": [{"tipo": "Teórica", "pregunta": "¿Qué afirma el método FIFO sobre el costo de las unidades que salen de la bodega?", "opciones": ["Asigna a la salida el costo de las compras más antiguas que aún quedan en el saldo.", "Asigna a la salida el costo de la compra más reciente.", "Asigna a la salida el costo promedio de todas las compras.", "Asigna a la salida el precio de venta estimado."], "correcta": 0, "retro": ["CORRECTO. FIFO consume primero las capas más antiguas. Revisa la sección 1 de esta sesión.", "Incorrecto. Ese criterio corresponde a LIFO, que no es el método de este caso.", "Incorrecto. El promedio ponderado usa un costo promedio, no el orden de las capas.", "Incorrecto. El precio de venta no es un costo. FIFO asigna costos de compra."], "general": "FIFO es una regla de asignación de costos, no una regla sobre el orden físico de la bodega."}, {"tipo": "Teórica", "pregunta": "¿Qué significa que FIFO sea un método de asignación de costos y no obligue a vender físicamente las unidades más antiguas?", "opciones": ["Que la empresa debe vender siempre las unidades más viejas.", "Que el criterio de costo se aplica a los registros, aunque la unidad física que sale sea otra.", "Que el método no tiene efecto sobre el costo de ventas.", "Que el método solo se usa en productos perecederos."], "correcta": 1, "retro": ["Incorrecto. FIFO no exige un orden físico. Es un criterio de costo.", "CORRECTO. La asignación de costos es un criterio contable. La unidad física puede ser otra y el costo sigue el orden de las capas.", "Incorrecto. El método sí afecta el costo de ventas y el saldo.", "Incorrecto. FIFO puede usarse en cualquier tipo de inventario, aunque en algunos negocios coincide con la rotación física."], "general": "Lo que importa en FIFO es el criterio de costo que se aplica a los registros."}, {"tipo": "Análisis", "pregunta": "Una empresa tiene un saldo inicial de 40 unidades a $5,00 dólares, compra 60 unidades a $6,00 dólares y después compra 50 a $7,00. Luego vende 70 unidades. ¿Cuál es el costo de la venta con FIFO?", "opciones": ["$420,00 dólares, que son 70 por $6,00.", "$350,00 dólares, que son 70 por $5,00.", "$380,00 dólares.", "$410,00 dólares, promediando los costos de las capas."], "correcta": 2, "retro": ["Incorrecto. Ese cálculo usa un único costo para toda la salida. FIFO toma capas en orden.", "Incorrecto. Ese cálculo usa solo la capa más antigua y no completa la venta.", "CORRECTO. Primero 40 unidades a $5,00 ($200,00) y después 30 unidades a $6,00 ($180,00). El total es $380,00.", "Incorrecto. Promediar los costos no es FIFO. El método exige consumir las capas en orden."], "general": "En FIFO, el costo de una salida se construye con las capas más antiguas, en el orden en que entraron."}, {"tipo": "Análisis", "pregunta": "Un kárdex FIFO inicia con 100 unidades a $4,00 dólares. El día 3 compra 100 unidades a $5,00, y el día 8 vende 130. ¿Cuál es el costo de la venta del día 8?", "opciones": ["$650,00 dólares, aplicando $5,00 a toda la venta.", "$520,00 dólares, aplicando $4,00 a 130 unidades.", "$600,00 dólares, promediando las capas.", "$550,00 dólares."], "correcta": 3, "retro": ["Incorrecto. Aplicar un costo único a toda la salida no es FIFO. La capa de $4,00 sale primero.", "Incorrecto. Ese cálculo usa solo la capa más antigua por 130 unidades. Esa capa tiene 100 unidades.", "Incorrecto. El promedio no es el criterio de este método.", "CORRECTO. 100 unidades a $4,00 ($400,00) y 30 unidades a $5,00 ($150,00). El costo de la salida es $550,00."], "general": "La salida FIFO consume la capa completa más antigua antes de pasar a la siguiente."}, {"tipo": "Análisis", "pregunta": "En el kárdex del caso anterior, después de la venta del día 8 y de la compra del día 15 de 50 unidades a $6,00, ¿cuál es el saldo final en dólares, si el saldo final tiene 120 unidades?", "opciones": ["$650,00 dólares.", "$600,00 dólares.", "$700,00 dólares.", "$550,00 dólares."], "correcta": 0, "retro": ["CORRECTO. Saldo: 70 unidades a $5,00 ($350,00) y 50 a $6,00 ($300,00). El total es $650,00.", "Incorrecto. Ese saldo omite una parte de la compra del día 15 o de la capa de $5,00.", "Incorrecto. Ese saldo sobrevalora las unidades del saldo.", "Incorrecto. Ese importe es el costo de la venta del día 8, no el saldo final."], "general": "El saldo final de FIFO se forma con las capas que quedan, con su costo propio."}, {"tipo": "Teórica", "pregunta": "¿Qué costo tienen las unidades que quedan en bodega al final del mes con FIFO?", "opciones": ["El costo de la primera compra del mes, porque nunca cambia.", "El costo de las compras más recientes, porque las más antiguas ya salieron.", "El promedio de todas las compras del período.", "El precio de venta estimado de cada unidad."], "correcta": 1, "retro": ["Incorrecto. La primera compra se consume antes que las demás. Por eso no es el costo del saldo final, salvo que se hayan vendido las otras.", "CORRECTO. Con FIFO, las capas más antiguas se consumen primero. El saldo final conserva las compras más recientes.", "Incorrecto. El promedio pertenece al método de costo promedio, no a FIFO.", "Incorrecto. El precio de venta no es el costo del inventario."], "general": "En FIFO, el saldo final tiene el costo de las compras más recientes que no se han vendido."}, {"tipo": "Análisis", "pregunta": "En el caso de septiembre de Costa Verde, el costo de la salida del 12 de septiembre con FIFO es $1.550,00 dólares. ¿Cuál es la utilidad bruta del mes, si las ventas son $4.440,00 dólares y el costo de ventas es $2.870,00?", "opciones": ["$4.440,00 dólares, que son las ventas.", "$2.870,00 dólares, que es el costo de ventas.", "$1.570,00 dólares.", "$1.300,00 dólares, que es el valor neto realizable."], "correcta": 2, "retro": ["Incorrecto. Las ventas no son la utilidad. Hay que descontar el costo de ventas.", "Incorrecto. El costo de ventas no es la utilidad. Es el importe que se descuenta.", "CORRECTO. La utilidad bruta es ventas menos costo de ventas: $4.440,00 menos $2.870,00 da $1.570,00.", "Incorrecto. El valor neto realizable es una medida de inventario, no de utilidad del mes."], "general": "La utilidad bruta descuenta el costo de ventas de las ventas del período; no es efectivo."}, {"tipo": "Análisis", "pregunta": "El saldo final de camisetas básicas tiene un costo de $1.530,00 dólares por 130 unidades. El valor neto realizable es $10,00 dólares por unidad. ¿Cuál es la pérdida de valor que debe reconocerse?", "opciones": ["$100,00 dólares.", "$1.430,00 dólares.", "$1.530,00 dólares.", "$230,00 dólares."], "correcta": 3, "retro": ["Incorrecto. Ese importe corresponde a otro precio estimado, no al del caso.", "Incorrecto. Ese es el valor neto realizable de la variante, no la pérdida.", "Incorrecto. Ese es el costo del saldo, no la pérdida.", "CORRECTO. El valor neto realizable es $1.300,00. La pérdida es $1.530,00 menos $1.300,00, es decir, $230,00."], "general": "La pérdida de valor es la diferencia entre el costo del saldo y el valor neto realizable."}, {"tipo": "Análisis", "pregunta": "En el caso de septiembre, si el precio de venta estimado sube a $11,50 dólares por unidad, con un costo estimado de venta de $0,50 dólares, ¿qué valor presenta el balance del saldo final de 130 unidades?", "opciones": ["$1.430,00 dólares.", "$1.300,00 dólares.", "$1.530,00 dólares.", "$100,00 dólares."], "correcta": 0, "retro": ["CORRECTO. El valor neto realizable por unidad es $11,00 y el saldo vale $1.430,00. Ese es el menor de los dos.", "Incorrecto. Ese valor corresponde al precio anterior de $10,50, no al de la variante.", "Incorrecto. El costo no siempre se presenta. Si el valor neto realizable es menor, el balance lo refleja; aquí es menor que el costo.", "Incorrecto. Ese importe es la pérdida de la variante, no el valor del balance."], "general": "Un precio más alto reduce la pérdida, pero solo la elimina si el valor neto realizable alcanza el costo."}, {"tipo": "Teórica", "pregunta": "¿Por qué la utilidad bruta de un mes no equivale al efectivo disponible?", "opciones": ["Porque la utilidad siempre es menor que el efectivo.", "Porque la venta se reconoce al prestar la mercadería y el cobro puede llegar después; además, las compras pueden no estar pagadas.", "Porque el efectivo incluye el valor neto realizable del inventario.", "Porque la utilidad se calcula con el precio de compra, y el efectivo con el precio de venta."], "correcta": 1, "retro": ["Incorrecto. La utilidad puede ser mayor o menor que el efectivo, según los cobros y pagos.", "CORRECTO. Utilidad, cobro y pago son momentos distintos. El efectivo depende de cuándo entra y sale el dinero. Revisa el ejercicio 4 de esta sesión.", "Incorrecto. El valor neto realizable es una medida del inventario, no parte del efectivo.", "Incorrecto. Esa afirmación invierte las definiciones de la sesión."], "general": "Utilidad y efectivo disponible son cosas distintas, aunque ambas se relacionan con las ventas."}, {"tipo": "Análisis", "pregunta": "Un kárdex FIFO está bien sumado y sus saldos en unidades coinciden con el recuento físico. Sin embargo, una compra de 100 unidades fue registrada a $12,00 dólares, y la factura dice $10,00 dólares. ¿Qué puede concluirse?", "opciones": ["El kárdex es correcto en costo, porque cuadra en unidades.", "El error solo afecta a las unidades, que sí cuadran.", "Las unidades son correctas, pero el costo de la compra no está verificado y el costo de ventas y el saldo pueden estar mal.", "La factura no sirve para verificar el costo, porque el kárdex ya cuadró."], "correcta": 2, "retro": ["Incorrecto. Cuadrar en unidades no prueba el costo unitario. Revisa el ejercicio 5 de esta sesión.", "Incorrecto. El error no afecta las unidades, sino el valor. Por eso el recuento no lo detecta.", "CORRECTO. La coincidencia de unidades no prueba el costo. La factura es el documento que permite comprobarlo.", "Incorrecto. La factura es el documento que permite verificar el costo unitario."], "general": "Un registro correcto en unidades puede tener costos mal asignados."}, {"tipo": "Análisis", "pregunta": "Una compra de 100 unidades que debía registrarse a $10,00 dólares se registró a $12,00 dólares, y todas las unidades siguen en bodega. ¿En cuánto queda sobrevalorado el saldo?", "opciones": ["$100,00 dólares.", "$1.200,00 dólares.", "$1.000,00 dólares.", "$200,00 dólares."], "correcta": 3, "retro": ["Incorrecto. Ese importe sería la diferencia de un solo dólar por unidad. El error es de $2,00 por unidad.", "Incorrecto. Ese es el importe total de la compra registrada a $12,00, no la sobrevaloración.", "Incorrecto. Ese es el costo correcto de la compra a $10,00, no la sobrevaloración.", "CORRECTO. La diferencia es $2,00 por unidad, multiplicada por 100 unidades, es decir, $200,00 dólares."], "general": "La sobrevaloración se mide por la diferencia entre el costo registrado y el costo correcto."}, {"tipo": "Teórica", "pregunta": "¿Qué es una capa en el kárdex FIFO?", "opciones": ["Un grupo de unidades compradas al mismo costo y en la misma fecha, que se consumen juntas.", "Un registro de las ventas de un mes completo.", "Un precio de venta estimado para todo el inventario.", "Un asiento de ajuste que corrige el saldo final."], "correcta": 0, "retro": ["CORRECTO. Las capas organizan el saldo por costo y fecha de compra. FIFO consume primero la capa más antigua. Revisa la sección 2 de esta sesión.", "Incorrecto. Un registro de ventas es la salida del kárdex, no una capa.", "Incorrecto. El precio de venta no define las capas del inventario.", "Incorrecto. El asiento de ajuste es otro concepto que se estudia en la semana 10."], "general": "La capa es la unidad de trabajo de FIFO: grupos de unidades con un mismo costo."}, {"tipo": "Teórica", "pregunta": "¿Por qué el costo unitario del saldo final importa para aplicar la regla del menor?", "opciones": ["Porque el costo unitario define el precio de venta estimado.", "Porque el saldo se compara con su valor neto realizable, y el costo del saldo determina si hay pérdida de valor.", "Porque el balance siempre se presenta por el costo, sin comparar.", "Porque el costo unitario no tiene efecto sobre el balance."], "correcta": 1, "retro": ["Incorrecto. El precio de venta lo estima la empresa; el costo unitario no lo define.", "CORRECTO. La regla compara el costo del saldo con su valor neto realizable. Por eso el costo del kárdex es el punto de partida de la medición.", "Incorrecto. La regla no presenta siempre el costo: presenta la menor cifra entre costo y valor neto realizable.", "Incorrecto. El costo del saldo es la base de la comparación y sí afecta el balance."], "general": "El kárdex aporta el costo; la NIC 2 exige compararlo con el valor neto realizable."}, {"tipo": "Análisis", "pregunta": "En la venta de 150 camisetas del 12 de septiembre, con FIFO, ¿de qué capas salen las unidades, si el saldo inicial es 100 a $10,00 dólares y después se compran 200 a $11,00 dólares?", "opciones": ["150 unidades de $11,00, porque la compra es la más reciente.", "150 unidades de $10,00, porque el saldo inicial es el primero.", "100 unidades de $10,00 y 50 unidades de $11,00.", "50 unidades de $10,00 y 100 unidades de $11,00."], "correcta": 2, "retro": ["Incorrecto. Tomar la compra más reciente para toda la venta invierte el orden de las capas de FIFO.", "Incorrecto. La capa de $10,00 no alcanza para 150 unidades. El resto sale de la capa siguiente.", "CORRECTO. FIFO agota primero la capa más antigua, de $10,00, y completa la venta con 50 unidades de la capa de $11,00.", "Incorrecto. Esa combinación no respeta el orden de las capas. Revisa la sección 2 de esta sesión."], "general": "En FIFO, una salida consume las capas en el orden en que entraron, aunque la cantidad cruce dos capas."}]}];
+
+/* ==========================================================
+   2. Navegación por pestañas
+   ========================================================== */
+(function () {
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[data-panel]'));
+
+  function mostrar(id, enfocar) {
+    panels.forEach(p => { p.hidden = (p.dataset.panel !== id); });
+    tabs.forEach(t => {
+      const activa = t.dataset.target === id;
+      t.setAttribute('aria-selected', activa ? 'true' : 'false');
+      t.tabIndex = activa ? 0 : -1;
+      if (activa && enfocar) t.focus();
+    });
+    const panel = document.querySelector('[data-panel="' + id + '"]');
+    if (panel) {
+      const titulo = panel.querySelector('h2');
+      if (titulo) { titulo.setAttribute('tabindex', '-1'); titulo.focus({ preventScroll: true }); }
+    }
+    try { history.replaceState(null, '', '#' + id); } catch (e) { /* vista previa sin permiso para cambiar la URL: se ignora */ }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => mostrar(t.dataset.target, false));
+    t.addEventListener('keydown', e => {
+      let j = null;
+      if (e.key === 'ArrowRight') j = (i + 1) % tabs.length;
+      if (e.key === 'ArrowLeft') j = (i - 1 + tabs.length) % tabs.length;
+      if (j !== null) { e.preventDefault(); tabs[j].focus(); mostrar(tabs[j].dataset.target, true); }
+    });
+  });
+
+  const inicial = (location.hash || '').replace('#', '');
+  mostrar(panels.some(p => p.dataset.panel === inicial) ? inicial : 'intro', false);
+})();
+
+/* ==========================================================
+   3. Evaluaciones de práctica
+   Cada evaluación se dibuja desde EVALUACIONES. Las respuestas
+   se guardan solo en memoria de la pestaña mientras esté abierta.
+   ========================================================== */
+(function () {
+  const LETRAS = ['a', 'b', 'c', 'd'];
+
+  function dibujar(ev, raiz) {
+    const n = ev.items.length;
+    let respuestas = Array(n).fill(null);
+    const nombre = 'ev' + ev.sesion + '-';
+
+    raiz.innerHTML = '';
+
+    // 3.1 Cabecera
+    const cab = document.createElement('div');
+    cab.className = 'cabecera-eval';
+    cab.innerHTML = '<p class="nota-practica">' + (ev.diagnostica
+      ? 'Esta prueba es diagnóstica y formativa: no tiene nota. Sirve para identificar qué conviene repasar.'
+      : 'Esta evaluación es de práctica. Sus respuestas le muestran qué comprende y qué conviene revisar; no sustituye a las evaluaciones oficiales.') + '</p>';
+    const prog = document.createElement('p');
+    prog.className = 'progreso';
+    prog.setAttribute('aria-live', 'polite');
+    cab.appendChild(prog);
+    raiz.appendChild(cab);
+
+    // 3.2 Preguntas
+    const formulario = document.createElement('form');
+    formulario.setAttribute('novalidate', 'novalidate');
+    formulario.addEventListener('submit', e => e.preventDefault());
+    raiz.appendChild(formulario);
+
+    ev.items.forEach((it, i) => {
+      const fs = document.createElement('fieldset');
+      const leyenda = document.createElement('legend');
+      leyenda.innerHTML = 'Pregunta ' + (i + 1) + ' de ' + n;
+      fs.appendChild(leyenda);
+
+      const badge = document.createElement('span');
+      badge.className = 'insignia';
+      badge.textContent = '[' + it.tipo + ']';
+      fs.appendChild(badge);
+
+      const enun = document.createElement('p');
+      enun.textContent = it.pregunta;
+      fs.appendChild(enun);
+
+      const opts = document.createElement('div');
+      opts.className = 'opts';
+      it.opciones.forEach((texto, k) => {
+        const id = nombre + 'p' + i + '-' + k;
+        const etiqueta = document.createElement('label');
+        etiqueta.setAttribute('for', id);
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = nombre + 'p' + i;
+        radio.id = id;
+        radio.value = String(k);
+        const letra = document.createElement('span');
+        letra.className = 'letra';
+        letra.textContent = LETRAS[k] + ')';
+        const txt = document.createElement('span');
+        txt.textContent = texto;
+        etiqueta.appendChild(radio);
+        etiqueta.appendChild(letra);
+        etiqueta.appendChild(txt);
+        opts.appendChild(etiqueta);
+        radio.addEventListener('change', () => elegir(i, k));
+      });
+      fs.appendChild(opts);
+
+      const fb = document.createElement('div');
+      fb.className = 'fb';
+      fb.setAttribute('aria-live', 'polite');
+      fs.appendChild(fb);
+
+      const gen = document.createElement('p');
+      gen.className = 'gen';
+      gen.textContent = 'Idea que conviene recordar: ' + it.general;
+      fs.appendChild(gen);
+
+      formulario.appendChild(fs);
+    });
+
+    // 3.3 Resultado y acciones
+    const resultado = document.createElement('div');
+    resultado.className = 'resultado';
+    resultado.setAttribute('aria-live', 'polite');
+    raiz.appendChild(resultado);
+
+    const acciones = document.createElement('div');
+    acciones.className = 'acciones';
+    const btnReintento = document.createElement('button');
+    btnReintento.type = 'button';
+    btnReintento.className = 'btn principal';
+    btnReintento.textContent = 'Intentar nuevamente';
+    btnReintento.hidden = true;
+    btnReintento.addEventListener('click', () => reiniciar(false));
+    const btnReinicio = document.createElement('button');
+    btnReinicio.type = 'button';
+    btnReinicio.className = 'btn';
+    btnReinicio.textContent = 'Reiniciar cuestionario';
+    btnReinicio.addEventListener('click', () => reiniciar(true));
+    acciones.appendChild(btnReintento);
+    acciones.appendChild(btnReinicio);
+    raiz.appendChild(acciones);
+
+    // 3.4 Lógica de respuesta
+    function elegir(i, k) {
+      if (bloqueado) return;
+      respuestas[i] = k;
+      const it = ev.items[i];
+      const fieldset = formulario.querySelectorAll('fieldset')[i];
+      const fb = fieldset.querySelector('.fb');
+      const gen = fieldset.querySelector('.gen');
+      const acierto = (k === it.correcta);
+      fb.className = 'fb ' + (acierto ? 'ok' : 'mal');
+      fb.textContent = it.retro[k];
+      gen.classList.add('visible');
+      actualizar();
+    }
+
+    // 3.5 Cálculo de progreso, aciertos y bloqueo
+    let bloqueado = false;
+    function actualizar() {
+      const contestadas = respuestas.filter(x => x !== null).length;
+      const aciertos = respuestas.reduce((s, x, i) => s + (x === ev.items[i].correcta ? 1 : 0), 0);
+      prog.textContent = 'Respondidas: ' + contestadas + ' de ' + n + '. Aciertos hasta ahora: ' + aciertos + '.';
+
+      if (contestadas < n) {
+        bloqueado = false;
+        resultado.innerHTML = '';
+        btnReintento.hidden = true;
+        return;
+      }
+
+      // Evaluación completa: se bloquea la edición hasta reiniciar.
+      bloqueado = true;
+      formulario.querySelectorAll('input').forEach(inp => inp.disabled = true);
+      const porcentaje = Math.round((aciertos / n) * 100);
+      const nota = (aciertos / n * 10).toFixed(1).replace('.', ',');
+      let texto = '<strong>Resultado: ' + aciertos + ' de ' + n + ' respuestas correctas (' + porcentaje + ' %).</strong>';
+      if (ev.diagnostica) {
+        texto += '<br>Esta prueba no tiene calificación. Revise las preguntas erradas con sus retroalimentaciones.';
+      } else {
+        texto += '<br>Puntaje de práctica: ' + nota + ' sobre 10. No es una nota oficial.';
+      }
+      if (aciertos < n) {
+        texto += '<br>Revise las preguntas erradas y, si lo desea, intente nuevamente con las mismas preguntas en el mismo orden.';
+        btnReintento.hidden = false;
+      } else {
+        texto += '<br>Respondió todas las preguntas correctamente. No es necesario repetir el cuestionario.';
+        btnReintento.hidden = true;
+      }
+      resultado.innerHTML = texto;
+    }
+
+    // 3.6 Reinicio y reintento
+    function reiniciar(completo) {
+      respuestas = Array(n).fill(null);
+      bloqueado = false;
+      formulario.querySelectorAll('input').forEach(inp => { inp.disabled = false; inp.checked = false; });
+      formulario.querySelectorAll('.fb').forEach(f => { f.className = 'fb'; f.textContent = ''; });
+      formulario.querySelectorAll('.gen').forEach(g => g.classList.remove('visible'));
+      btnReintento.hidden = true;
+      resultado.innerHTML = '';
+      actualizar();
+      if (completo) {
+        const primera = formulario.querySelector('input');
+        if (primera) primera.focus();
+      }
+    }
+
+    actualizar();
+  }
+
+  document.querySelectorAll('.quiz[data-eval]').forEach(raiz => {
+    const num = parseInt(raiz.dataset.eval, 10);
+    const ev = EVALUACIONES.find(e => e.sesion === num);
+    if (ev) dibujar(ev, raiz);
+  });
+})();
+</script>
+</body>
+</html>
